@@ -1,0 +1,87 @@
+.history-layout {
+  display: grid;
+  gap: 2.25rem;
+  align-items: start;
+}
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.85rem;
+  padding-left: 1.25rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.25rem;
+  width: 2px;
+  background: var(--border);
+}
+.timeline__item {
+  position: relative;
+  padding-left: 2.35rem;
+}
+.timeline__marker {
+  position: absolute;
+  left: -1.1rem;
+  top: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  border: 2px solid var(--accent);
+  color: var(--accent-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.timeline__content h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.4rem;
+}
+.timeline__content p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.quote-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+}
+.quote-card__mark {
+  display: block;
+  font-size: 2.75rem;
+  line-height: 0.8;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+}
+.quote-card__text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.quote-card__footer {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.quote-card__line {
+  width: 1.6rem;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .history-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}

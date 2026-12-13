@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags (kept synchronized by LanguageContext.jsx on language switch) -->
+  <title>Emerta Library (እመርታ ቤተ መጽሐፍት) — Dire Dawa, Ethiopia</title>
+  <meta
+    name="description"
+    content="Emerta Library (እመርታ ቤተ መጽሐፍት) is a modern 2-story public library on Sabiyan Road in Dire Dawa, Ethiopia, offering quiet study spaces, over 1 million books, and capacity for 1,000 readers."
+  />
+  <meta
+    name="keywords"
+    content="Emerta Library, እመርታ ቤተ መጽሐፍት, Dire Dawa Library, Sabiyan Road, Dire Dawa University, Public Library Ethiopia, Medemer"
+  />
+  <meta name="author" content="Emerta Library, Dire Dawa" />
+
+  <!-- Multilingual hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="/?lang=en" />
+  <link rel="alternate" hreflang="am" href="/?lang=am" />
+  <link rel="alternate" hreflang="om" href="/?lang=om" />
+  <link rel="alternate" hreflang="so" href="/?lang=so" />
+  <link rel="alternate" hreflang="x-default" href="/?lang=en" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Emerta Library (እመርታ ቤተ መጽሐፍት) — A Center of Knowledge and Learning" />
+  <meta
+    property="og:description"
+    content="Public library on Sabiyan Road near Dire Dawa University. Open Monday–Sunday with capacity for 1,000 readers and over 1 million books."
+  />
+  <meta property="og:image" content="images/hero.jpg" />
+
+  <!--
+    PRIVACY-FRIENDLY ANALYTICS (Plausible — Cookie-Free, No Personal Tracking)
+    To enable:
+      1. Sign up at https://plausible.io (or self-host Umami) and add your domain.
+      2. Replace "emertalibrary.example.org" below with your real domain.
+      3. Set `enabled: true` below (src/utils/analytics.js respects Do Not Track).
+    To switch off: set `enabled: false` or remove the script tag below.
+  -->
+  <script>
+    window.EMERTA_ANALYTICS_CONFIG = {
+      enabled: false,
+      domain: "emertalibrary.example.org"
+    };
+  </script>
+  <script defer data-domain="emertalibrary.example.org" src="https://plausible.io/js/script.js"></script>
+
+  <!-- Google Fonts: Inter (English, Afaan Oromoo & Somali), Playfair Display (Headings) + Noto Sans Ethiopic (Amharic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Synchronously apply dark background & lock scrolling before React mounts if intro will play -->
+  <style>
+    html { background-color: #000000; }
+    html.intro-active, html.intro-active body { overflow: hidden; }
+  </style>
+  <script>
+    (function () {
+      var hasSectionHash = Boolean(window.location.hash && window.location.hash.length > 1);
+      var replay = new URLSearchParams(window.location.search).get("intro") === "1";
+      var seen = false;
+      try { seen = sessionStorage.getItem("emerta-intro-seen") === "1"; } catch (e) {}
+      if (!hasSectionHash && (replay || !seen)) {
+        document.documentElement.classList.add("intro-active");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

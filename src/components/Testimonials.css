@@ -1,0 +1,93 @@
+.slider {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+.slider__viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+}
+.slider__viewport::-webkit-scrollbar { display: none; }
+.slider__track { display: flex; }
+
+.testimonial-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 2.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.testimonial-card__quote {
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
+  line-height: 1.72;
+}
+.testimonial-card__quote::before {
+  content: "“";
+  display: block;
+  font-size: 2.3rem;
+  line-height: 0.8;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.testimonial-card__avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-text);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.testimonial-card__name { font-weight: 700; }
+.testimonial-card__role { font-size: 0.84rem; color: var(--text-muted); }
+
+.slider__controls {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.slider__btn {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.slider__dots { display: flex; gap: 0.45rem; }
+.slider__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+}
+.slider__dot[aria-selected="true"] {
+  width: 1.6rem;
+  background: var(--accent);
+}

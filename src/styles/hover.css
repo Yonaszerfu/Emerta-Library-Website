@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Hover and focus effects
+   - Single accent variable source: --accent, --accent-hover, --accent-soft,
+     --accent-glow, --accent-pressed, --accent-dark-text (#1A1405).
+   - Shared transition: 0.25s ease across color, border, background, shadow, transform.
+   - Pointer hover rules live inside @media (hover: hover) and (pointer: fine)
+     so touch devices never get stuck hover states.
+   ========================================================================== */
+
+/* Shared interactive transitions & cursors */
+.hover-link,
+.brand,
+.brand__mark,
+.brand__title,
+.nav-link,
+.footer-links a,
+.faq-link,
+.announcement-banner a,
+.hover-link::after,
+.nav-link::after,
+.footer-links a::after,
+.faq-link::after,
+.announcement-banner a::after,
+.hover-btn,
+.btn,
+.tab-btn,
+.map-box__open-link,
+.map-fallback__link,
+.hover-card,
+.hover-card .service-card__icon,
+.hover-card .rule-card__icon,
+.hover-card .testimonial-card__avatar,
+.hover-card .partner-card__mark,
+.hover-card .partner-card__logo-box img,
+.lang-dropdown__btn,
+.lang-dropdown__item,
+.chip-btn,
+.form-input,
+.search-box,
+.filter-select,
+.radio-pill,
+.form-label,
+.filter-field label,
+.search-box__clear,
+.search-box__mic,
+.modal__close,
+.faq-item,
+.faq-trigger,
+.faq-trigger__icon,
+.gallery-trigger img,
+.gallery-overlay,
+.date-badge,
+.date-badge__day,
+.date-badge__month,
+.slider__btn,
+.slider__dot,
+.hours-schedule__row,
+.hours-schedule__icon,
+.hours-schedule__value,
+.plus-code-btn,
+.social-link,
+.back-to-top,
+.announcement-banner__close,
+.icon-btn,
+.lightbox__close,
+.lightbox__nav {
+  transition:
+    color var(--hover-transition),
+    border-color var(--hover-transition),
+    background-color var(--hover-transition),
+    box-shadow var(--hover-transition),
+    transform var(--hover-transition),
+    opacity var(--hover-transition),
+    filter var(--hover-transition);
+}
+
+/* Pointer cursors strictly on interactive / hoverable controls */
+.hover-link,
+.brand,
+.nav-link,
+.footer-links a,
+.faq-link,
+.announcement-banner a,
+.hover-btn,
+.btn,
+.tab-btn,
+.map-box__open-link,
+.map-fallback__link,
+.hover-card,
+.lang-dropdown__btn,
+.lang-dropdown__item,
+.chip-btn,
+.filter-select,
+.radio-pill,
+.checkbox-row,
+.search-box__clear,
+.search-box__mic,
+.modal__close,
+.faq-trigger,
+.gallery-trigger,
+.slider__btn,
+.slider__dot,
+.hours-schedule__row,
+.social-link,
+.back-to-top,
+.announcement-banner__close,
+.icon-btn,
+.lightbox__close,
+.lightbox__nav {
+  cursor: pointer;
+}
+.plus-code-btn { cursor: copy; }
+
+/* Sliding 2px yellow underline setup (Navbar, Footer, Quick links, FAQ links) */
+.hover-link::after,
+.nav-link::after,
+.footer-links a::after,
+.faq-link::after,
+.announcement-banner a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Shared form focus feedback + active label color */
+.form-input:focus,
+.filter-select:focus,
+.search-box:focus-within {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.form-group:focus-within .form-label,
+.filter-field:focus-within label {
+  color: var(--accent);
+}
+
+/* Keyboard accessibility: uniform 2px yellow outline with 3px offset */
+:focus-visible,
+.btn:focus-visible,
+.hover-btn:focus-visible,
+.nav-link:focus-visible,
+.hover-link:focus-visible,
+.footer-links a:focus-visible,
+.hover-card:focus-visible,
+.lang-dropdown__btn:focus-visible,
+.lang-dropdown__item:focus-visible,
+.chip-btn:focus-visible,
+.tab-btn:focus-visible,
+.form-input:focus-visible,
+.filter-select:focus-visible,
+.search-box__clear:focus-visible,
+.search-box__mic:focus-visible,
+.modal__close:focus-visible,
+.faq-trigger:focus-visible,
+.gallery-trigger:focus-visible,
+.slider__btn:focus-visible,
+.slider__dot:focus-visible,
+.plus-code-btn:focus-visible,
+.social-link:focus-visible,
+.back-to-top:focus-visible,
+.announcement-banner__close:focus-visible,
+.icon-btn:focus-visible,
+.lightbox__close:focus-visible,
+.lightbox__nav:focus-visible,
+.map-box__open-link:focus-visible,
+.map-fallback__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Focus-visible parity for underline links & gallery frame */
+.hover-link:focus-visible,
+.nav-link:focus-visible,
+.footer-links a:focus-visible,
+.faq-link:focus-visible,
+.announcement-banner a:focus-visible {
+  color: var(--accent);
+}
+.hover-link:focus-visible::after,
+.nav-link:focus-visible::after,
+.footer-links a:focus-visible::after,
+.faq-link:focus-visible::after,
+.announcement-banner a:focus-visible::after {
+  transform: scaleX(1);
+}
+.gallery-trigger:focus-visible img { transform: scale(1.06); }
+.gallery-trigger:focus-visible .gallery-overlay { opacity: 1; }
+.hover-card:focus-visible .partner-card__logo-box img { filter: grayscale(0%); opacity: 1; }
+.lang-dropdown__item:focus-visible { background-color: var(--accent-soft); color: var(--accent); }
+
+/* Touch & mouse :active feedback */
+.btn--primary:active,
+.chip-btn.is-active:active,
+.tab-btn.is-active:active {
+  background-color: var(--accent-pressed);
+  color: var(--accent-dark-text);
+  transform: translateY(1px);
+}
+.btn--outline:active,
+.btn--ghost:active,
+.brand:active .brand__mark,
+.hover-btn:active,
+.map-box__open-link:active,
+.map-fallback__link:active,
+.chip-btn:active,
+.tab-btn:active,
+.lang-dropdown__btn:active,
+.slider__btn:active,
+.social-link:active,
+.back-to-top:active,
+.announcement-banner__close:active,
+.icon-btn:active,
+.modal__close:active,
+.lightbox__close:active,
+.lightbox__nav:active,
+.plus-code-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Pointer-only hover effects (excluded from coarse/touch screens) */
+@media (hover: hover) and (pointer: fine) {
+  /* Header brand icon & title */
+  .brand:hover .brand__mark {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+    box-shadow: 0 0 16px var(--accent-glow);
+    transform: translateY(-2px) scale(1.06);
+  }
+  .brand:hover .brand__title {
+    color: var(--accent);
+  }
+
+  /* Navigation links, footer links & quick links */
+  .hover-link:hover,
+  .nav-link:hover,
+  .footer-links a:hover,
+  .faq-link:hover,
+  .announcement-banner a:hover {
+    color: var(--accent);
+    background-color: transparent;
+  }
+  .hover-link:hover::after,
+  .nav-link:hover::after,
+  .footer-links a:hover::after,
+  .faq-link:hover::after,
+  .announcement-banner a:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Primary buttons */
+  .btn--primary:hover {
+    background-color: var(--accent-hover);
+    color: var(--accent-dark-text);
+    box-shadow: 0 0 18px var(--accent-glow);
+  }
+
+  /* Secondary / outlined / ghost / map buttons */
+  .btn--outline:hover,
+  .btn--ghost:hover,
+  .tab-btn:not(.is-active):hover,
+  .map-box__open-link:hover,
+  .map-fallback__link:hover,
+  .icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  /* Language dropdown trigger & menu items */
+  .lang-dropdown__btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lang-dropdown__item:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Shared card hover (Services, Stats, Catalog, Events, Rules, Testimonials, Partners, Address, Contact, History) */
+  .hover-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md), 0 0 20px var(--accent-soft);
+  }
+  .hover-card:hover .service-card__icon,
+  .hover-card:hover .rule-card__icon,
+  .hover-card:hover .testimonial-card__avatar,
+  .hover-card:hover .partner-card__mark {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.08);
+  }
+
+  /* Event card date badge */
+  .event-card:hover .date-badge {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+  .event-card:hover .date-badge__day,
+  .event-card:hover .date-badge__month {
+    color: var(--accent-dark-text);
+  }
+
+  /* Partner logos: grayscale -> color */
+  .partner-card:hover .partner-card__logo-box img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  /* Book catalog filter chips & controls */
+  .chip-btn:not(.is-active):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+  .chip-btn.is-active:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-dark-text);
+  }
+  .search-box__clear:hover,
+  .search-box__mic:hover,
+  .modal__close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  /* Form fields */
+  .form-input:hover,
+  .search-box:hover,
+  .filter-select:hover,
+  .radio-pill:hover {
+    border-color: var(--accent);
+  }
+
+  /* FAQ accordion */
+  .faq-trigger:hover {
+    color: var(--accent);
+  }
+  .faq-trigger:hover .faq-trigger__icon {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Gallery images & overlay */
+  .gallery-trigger:hover img {
+    transform: scale(1.06);
+  }
+  .gallery-trigger:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  /* Testimonial slider arrows & dots */
+  .slider__btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .slider__dot:hover {
+    background-color: var(--accent);
+  }
+
+  /* Opening hours rows */
+  .hours-schedule__row:hover {
+    background-color: var(--accent-soft);
+  }
+  .hours-schedule__row:hover .hours-schedule__icon {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    transform: scale(1.06);
+  }
+  .hours-schedule__row:hover .hours-schedule__value {
+    color: var(--accent-hover);
+  }
+
+  /* Address Plus Code highlight & copy cursor */
+  .plus-code-btn:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent-hover);
+  }
+
+  /* Social icons in footer */
+  .social-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px var(--accent-soft);
+  }
+
+  /* Back to top & Lightbox buttons */
+  .back-to-top:hover,
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-dark-text);
+    box-shadow: 0 0 18px var(--accent-glow);
+  }
+
+  /* Announcement banner close button */
+  .announcement-banner__close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+}
+
+/* Reduced motion: retain yellow colors & glows while removing lifts, zooms & sliding underlines */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #snow { display: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .partners-track {
+    display: grid !important; width: 100% !important; animation: none !important;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .partner-card.is-clone { display: none !important; }
+  .hover-card:hover,
+  .brand:hover .brand__mark,
+  .brand:active .brand__mark,
+  .hover-card:hover .service-card__icon,
+  .hover-card:hover .rule-card__icon,
+  .hover-card:hover .testimonial-card__avatar,
+  .hover-card:hover .partner-card__mark,
+  .hours-schedule__row:hover .hours-schedule__icon,
+  .gallery-trigger:hover img,
+  .gallery-trigger:focus-visible img,
+  .social-link:hover,
+  .btn:active,
+  .hover-btn:active {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,103 @@
+.lang-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.lang-dropdown__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lang-dropdown__btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.lang-dropdown__globe {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+.lang-dropdown__label {
+  max-width: 5.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lang-dropdown__chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+.lang-dropdown__btn[aria-expanded="true"] .lang-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.lang-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 1200;
+  min-width: 11.75rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-lg);
+}
+.lang-dropdown--up .lang-dropdown__menu {
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+  right: auto;
+  left: 0;
+}
+.lang-dropdown__menu[hidden] {
+  display: none;
+}
+
+.lang-dropdown__item {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lang-dropdown__item.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.lang-dropdown__check {
+  opacity: 0;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.lang-dropdown__item.is-active .lang-dropdown__check {
+  opacity: 1;
+}
+
+@media (min-width: 600px) {
+  .lang-dropdown__label {
+    max-width: none;
+  }
+}

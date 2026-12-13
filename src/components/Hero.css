@@ -1,0 +1,256 @@
+/* ==========================================================================
+   HERO SECTION & HERO ENTRANCE ANIMATION STYLES
+   ========================================================================== */
+.hero {
+  --hero-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hero-text-start: 0.15s;
+  --hero-text-step: 0.12s;
+  --hero-text-dur: 1s;
+  --hero-nav-delay: 0.2s;
+  --hero-nav-dur: 0.9s;
+  --hero-img-delay: 0.35s;
+  --hero-img-dur: 1.3s;
+  --hero-glow-dur: 1.6s;
+  --hero-light-start: 1.55s;
+  --hero-light-step: 0.12s;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: clamp(4rem, 7.5vw, 6.25rem);
+  background-color: transparent;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  perspective: 1200px;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  transform-origin: center right;
+  will-change: transform, opacity;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 49rem;
+}
+
+.date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.9rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.date-chip svg {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.9rem;
+}
+
+.accent-rule {
+  display: inline-block;
+  width: 2rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: clamp(2.15rem, 6vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero__title-am {
+  font-size: clamp(1.3rem, 3vw, 2.05rem);
+  font-weight: 600;
+  color: var(--accent-text);
+  letter-spacing: 0;
+}
+
+.hero__tagline {
+  margin-top: 1.15rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: #d6dce4;
+  max-width: 34rem;
+}
+
+.hero__actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.hero__media .img-placeholder-fallback {
+  justify-content: flex-end;
+  align-items: flex-end;
+  color: rgba(255, 255, 255, 0.15);
+}
+
+/* Soft gold atmospheric glow behind the library building */
+.hero__glow {
+  position: absolute;
+  right: -8%;
+  top: 8%;
+  width: clamp(18rem, 48vw, 40rem);
+  height: clamp(18rem, 48vw, 40rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--accent-glow, rgba(212, 173, 87, 0.35)) 0%,
+    var(--accent-soft, rgba(212, 173, 87, 0.12)) 42%,
+    transparent 72%
+  );
+  filter: blur(48px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  transform: scale(1);
+}
+
+/* Architectural warm window lights accenting the upper facade */
+.hero__lights {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__light {
+  position: absolute;
+  top: 28%;
+  width: clamp(2.2rem, 4.2vw, 4.4rem);
+  height: clamp(0.8rem, 1.4vw, 1.35rem);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 232, 168, 0.48) 0%,
+    rgba(212, 173, 87, 0.16) 55%,
+    transparent 100%
+  );
+  filter: blur(7px);
+  opacity: 0.65;
+  transform: scale(1);
+}
+
+.hero__light:nth-child(1) { right: 44%; top: 30%; }
+.hero__light:nth-child(2) { right: 35%; top: 27%; }
+.hero__light:nth-child(3) { right: 26%; top: 29%; }
+.hero__light:nth-child(4) { right: 17%; top: 26%; }
+.hero__light:nth-child(5) { right: 9%;  top: 31%; }
+
+@media (max-width: 799px) {
+  .hero__light { display: none; }
+}
+
+/* Transition readiness activated cleanly when hero entrance runs */
+.hero.hero-anim-ready .hero-stagger {
+  transition:
+    transform var(--hero-text-dur) var(--hero-ease) calc(var(--hero-text-start) + var(--i, 0) * var(--hero-text-step)),
+    opacity var(--hero-text-dur) var(--hero-ease) calc(var(--hero-text-start) + var(--i, 0) * var(--hero-text-step));
+}
+
+.hero.hero-anim-ready .hero__image {
+  transition:
+    transform var(--hero-img-dur) var(--hero-ease) var(--hero-img-delay),
+    opacity var(--hero-img-dur) var(--hero-ease) var(--hero-img-delay);
+}
+
+.hero.hero-anim-ready .hero__glow {
+  transition:
+    transform var(--hero-glow-dur) var(--hero-ease) var(--hero-img-delay),
+    opacity var(--hero-glow-dur) var(--hero-ease) var(--hero-img-delay);
+}
+
+.hero.hero-anim-ready .hero__light {
+  transition:
+    opacity 0.55s ease calc(var(--hero-light-start) + var(--w, 0) * var(--hero-light-step)),
+    transform 0.55s var(--hero-ease) calc(var(--hero-light-start) + var(--w, 0) * var(--hero-light-step));
+}
+
+/* Pre-entrance hidden state applied via React ONLY when intro plays */
+.hero.pre .hero-stagger {
+  opacity: 0;
+  transform: translateY(46px);
+}
+
+.hero.pre .hero__image {
+  opacity: 0;
+  transform: translateX(90px) rotateY(-16deg) scale(0.94);
+}
+
+@media (max-width: 799px) {
+  .hero.pre .hero__image {
+    transform: translateY(46px) scale(0.96);
+  }
+}
+
+.hero.pre .hero__glow {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.hero.pre .hero__light {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero-anim-ready .hero-stagger,
+  .hero.hero-anim-ready .hero__image,
+  .hero.hero-anim-ready .hero__glow,
+  .hero.hero-anim-ready .hero__light {
+    transition-duration: 0.35s;
+    transition-delay: 0s;
+    transition-timing-function: ease;
+  }
+
+  .hero.pre .hero-stagger,
+  .hero.pre .hero__image,
+  .hero.pre .hero__glow,
+  .hero.pre .hero__light {
+    transform: none;
+  }
+}

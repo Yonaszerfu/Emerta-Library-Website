@@ -1,0 +1,96 @@
+.rules-split {
+  display: grid;
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+.rules-split__col {
+  padding: 1.35rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+.rules-split__col--do { border-top: 3px solid var(--color-do); }
+.rules-split__col--dont { border-top: 3px solid var(--color-dont); }
+.rules-split__header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+.badge-icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.badge-icon--do { background: var(--color-do-bg); color: var(--color-do); }
+.badge-icon--dont { background: var(--color-dont-bg); color: var(--color-dont); }
+.rules-split__list { display: grid; gap: 0.5rem; }
+.rules-split__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.rules-split__col--do svg { color: var(--color-do); flex-shrink: 0; margin-top: 0.25rem; }
+.rules-split__col--dont svg { color: var(--color-dont); flex-shrink: 0; margin-top: 0.25rem; }
+
+.rules-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: 1fr;
+}
+.rule-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+.rule-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.rule-card__icon {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: rgba(197, 155, 67, 0.14);
+  color: var(--accent-text);
+}
+.rule-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rule-card__badge--do { background: var(--color-do-bg); color: var(--color-do); }
+.rule-card__badge--dont { background: var(--color-dont-bg); color: var(--color-dont); }
+.rule-card__title { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary); }
+.rule-card__desc { font-size: 0.93rem; color: var(--text-muted); }
+
+@media (min-width: 600px) {
+  .rules-split,
+  .rules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .rules-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
