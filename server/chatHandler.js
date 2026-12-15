@@ -1,6 +1,6 @@
 import { LIBRARY_KNOWLEDGE } from "../src/data/libraryKnowledge.js";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 const MAX_MESSAGE_LENGTH = 500;
@@ -131,12 +131,16 @@ ${LIBRARY_KNOWLEDGE}`;
 
 export async function handleChatRequest(req, res) {
   if (req.method !== "POST") {
-    return sendJson(res, 405, { error: "Method not allowed." });
+    return sendJson(res, 405, {
+      errorCode: "method_not_allowed",
+      error: "Method not allowed."
+    });
   }
 
   const clientIp = getClientIp(req);
   if (isRateLimited(clientIp)) {
     return sendJson(res, 429, {
+      errorCode: "rate_limit",
       error: "Too many messages right now. Please wait a minute and try again."
     });
   }
@@ -149,18 +153,20 @@ export async function handleChatRequest(req, res) {
       err?.message === "BODY_TOO_LARGE"
         ? "Your message is too large to process."
         : "Invalid request format.";
-    return sendJson(res, 400, { error: msg });
+    return sendJson(res, 400, { errorCode: "bad_request", error: msg });
   }
 
   const lang = typeof body?.lang === "string" && LANG_NAMES[body.lang] ? body.lang : "en";
   const validated = sanitizeMessages(body?.messages);
   if (validated.error) {
-    return sendJson(res, 400, { error: validated.error });
+    return sendJson(res, 400, { errorCode: "bad_request", error: validated.error });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = typeof process.env.GEMINI_API_KEY === "string" ? process.env.GEMINI_API_KEY.trim() : "";
   if (!apiKey) {
+    console.error("[chatHandler] GEMINI_API_KEY missing on server (present: false, length: 0)");
     return sendJson(res, 500, {
+      errorCode: "server_unconfigured",
       error: "The assistant is temporarily unavailable. Please use the Contact section below."
     });
   }
@@ -189,11 +195,32 @@ export async function handleChatRequest(req, res) {
       })
     });
 
-    const data = await geminiRes.json().catch(() => null);
+    const rawText = await geminiRes.text();
+    let data = null;
+    try {
+      data = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      data = null;
+    }
 
     if (!geminiRes.ok) {
-      console.error(`Gemini API returned status ${geminiRes.status}`);
+      const geminiErrorMsg =
+        data?.error?.message ||
+        data?.error?.status ||
+        (rawText ? rawText.slice(0, 300) : "Unknown upstream error");
+      console.error(
+        `[chatHandler] Gemini API error: status=${geminiRes.status}, model=${GEMINI_MODEL}, keyPresent=${Boolean(apiKey)}, keyLength=${apiKey.length}, message=${geminiErrorMsg}`
+      );
+
+      if (geminiRes.status === 429) {
+        return sendJson(res, 429, {
+          errorCode: "rate_limit",
+          error: "Too many messages right now. Please wait a minute and try again."
+        });
+      }
+
       return sendJson(res, 502, {
+        errorCode: "upstream_error",
         error: "Sorry, I couldn't respond right now. Please try again or use the Contact section below."
       });
     }
@@ -204,15 +231,19 @@ export async function handleChatRequest(req, res) {
       .trim();
 
     if (!reply) {
+      const finishReason = data?.candidates?.[0]?.finishReason || "empty";
+      console.error(`[chatHandler] Gemini returned empty reply (finishReason=${finishReason})`);
       return sendJson(res, 502, {
+        errorCode: "upstream_error",
         error: "Sorry, I couldn't generate a response. Please try again or use the Contact section below."
       });
     }
 
     return sendJson(res, 200, { reply });
-  } catch {
-    console.error("Gemini API network request failed");
+  } catch (err) {
+    console.error(`[chatHandler] Gemini API network request failed: ${err?.message || "unknown error"}`);
     return sendJson(res, 502, {
+      errorCode: "network_error",
       error: "Sorry, I couldn't connect to the assistant right now. Please try again or use the Contact section below."
     });
   }

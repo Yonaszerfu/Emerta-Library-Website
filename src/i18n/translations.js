@@ -339,6 +339,9 @@ export const TRANSLATIONS = {
     chatErrorGeneric: "Sorry, I could not get a reply right now. Please try again or use the Contact section below.",
     chatErrorTooLong: "Please keep your message under 500 characters.",
     chatErrorRateLimit: "Too many messages right now. Please wait a moment and try again.",
+    chatErrorNotConfigured:
+      "The assistant is temporarily unavailable because the server is not configured. Please use the Contact section below.",
+    chatErrorNetwork: "Network error — could not reach the assistant. Please check your connection and try again.",
     chatChipHours: "What are your opening hours?",
     chatChipFind: "How do I find the library?",
     chatChipRequest: "How can I request a book?",
@@ -648,6 +651,9 @@ export const TRANSLATIONS = {
     chatErrorGeneric: "ይቅርታ፣ አሁን መልስ ማግኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ ወይም ከታች ያለውን የመገኛ ክፍል ይጠቀሙ።",
     chatErrorTooLong: "እባክዎ መልዕክትዎን ከ500 ፊደላት በታች ያድርጉ።",
     chatErrorRateLimit: "በጣም ብዙ መልዕክቶች ተልከዋል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    chatErrorNotConfigured:
+      "አገልጋዩ ገና ስላልተዋቀረ ረዳቱ ለጊዜው አይገኝም። እባክዎ ከታች ያለውን የመገኛ ክፍል ይጠቀሙ።",
+    chatErrorNetwork: "የኔትወርክ ችግር — ከረዳቱ ጋር መገናኘት አልተቻለም። እባክዎ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
     chatChipHours: "የሥራ ሰዓታት ስንት ናቸው?",
     chatChipFind: "ቤተ መጽሐፍቱ የት ይገኛል?",
     chatChipRequest: "መጽሐፍ እንዴት መጠየቅ እችላለሁ?",
@@ -958,6 +964,9 @@ export const TRANSLATIONS = {
     chatErrorGeneric: "Dhiifama, amma deebii argachuun hin danda'amne. Mee irra deebi'ii yaali ykn kutaa Nu Quunnamaa gadii fayyadami.",
     chatErrorTooLong: "Mee ergaa keessan qubee 500 gadi taasisaa.",
     chatErrorRateLimit: "Yeroo ammaa ergaan baay'ateera. Mee yeroo muraasa eegaa irra deebi'ii yaali.",
+    chatErrorNotConfigured:
+      "Tajaajilli kun yeroof hin hojjetu (qindaa'inni sarvarii hin guutamne). Mee kutaa Nu Quunnamaa gadii fayyadamaa.",
+    chatErrorNetwork: "Rakkoo neetwoorkii — gargaaraa quunnamuun hin danda'amne. Mee interneetii keessan mirkaneessaa irra deebi'ii yaalaa.",
     chatChipHours: "Sa'aatiin hojii maal fa'i?",
     chatChipFind: "Mana kitaabaa akkamitti argadha?",
     chatChipRequest: "Kitaaba akkamitti gaafachuu danda'a?",
@@ -1270,6 +1279,9 @@ export const TRANSLATIONS = {
     chatErrorGeneric: "Waan ka xumahay, hadda jawaab lama heli karo. Fadlan mar kale isku day ama isticmaal qaybta Nala Soo Xiriir ee hoose.",
     chatErrorTooLong: "Fadlan ka dhig fariintaada wax ka yar 500 xaraf.",
     chatErrorRateLimit: "Fariimo badan ayaa la diray hadda. Fadlan sug daqiiqad oo mar kale isku day.",
+    chatErrorNotConfigured:
+      "Kaaliyuhu si ku-meel-gaar ah uma shaqaynayo (habaynta server-ka ayaa maqan). Fadlan isticmaal qaybta Nala Soo Xiriir ee hoose.",
+    chatErrorNetwork: "Cilad shabakad — lama gaari karo kaaliyaha. Fadlan hubi khadkaaga oo mar kale isku day.",
     chatChipHours: "Waa maxay saacadaha furitaanka?",
     chatChipFind: "Sideen ku helaa maktabadda?",
     chatChipRequest: "Sideen u codsan karaa buug?",

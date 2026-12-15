@@ -148,10 +148,15 @@ export default function Chatbot() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok || typeof data?.reply !== "string" || !data.reply.trim()) {
-        if (res.status === 429) {
+        const code = data?.errorCode;
+        if (res.status === 429 || code === "rate_limit") {
           setErrorMsg(t("chatErrorRateLimit"));
+        } else if (res.status === 500 || code === "server_unconfigured") {
+          setErrorMsg(t("chatErrorNotConfigured"));
+        } else if (code === "network_error") {
+          setErrorMsg(t("chatErrorNetwork"));
         } else {
-          setErrorMsg(data?.error || t("chatErrorGeneric"));
+          setErrorMsg(t("chatErrorGeneric"));
         }
         return;
       }
@@ -167,7 +172,7 @@ export default function Chatbot() {
         return [...list, botMsg].slice(-MAX_STORED_MESSAGES);
       });
     } catch {
-      setErrorMsg(t("chatErrorGeneric"));
+      setErrorMsg(t("chatErrorNetwork"));
     } finally {
       setIsLoading(false);
     }

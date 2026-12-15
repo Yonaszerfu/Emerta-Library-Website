@@ -6,11 +6,19 @@ function emertaChatApiPlugin() {
   return {
     name: "emerta-chat-api",
     configureServer(server) {
-      server.middlewares.use("/api/chat", (req, res, next) => {
-        if (req.url && req.url !== "/" && !req.url.startsWith("/?")) {
-          return next();
+      console.log(
+        "[vite] /api/chat ready — GEMINI_API_KEY present:",
+        Boolean(process.env.GEMINI_API_KEY),
+        "length:",
+        process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.length : 0
+      );
+
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url || "").split("?")[0];
+        if (pathname === "/api/chat") {
+          return handleChatRequest(req, res);
         }
-        return handleChatRequest(req, res);
+        return next();
       });
     }
   };
