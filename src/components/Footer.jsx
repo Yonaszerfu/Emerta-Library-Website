@@ -56,7 +56,6 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>&copy; {currentYear} Emerta Library (እመርታ ቤተ መጽሐፍት) Built By Girum Alemayew, Dire Dawa.</p>
-          <p className="footer-plus-code">Plus Code: JR5Q+X6W, Dire Dawa</p>
         </div>
       </div>
     </footer>

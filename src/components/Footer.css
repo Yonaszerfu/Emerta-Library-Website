@@ -58,16 +58,11 @@
 }
 .footer-bottom {
   padding-top: 1.4rem;
-  padding-right: 3.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-.footer-plus-code {
-  color: var(--accent-text);
-  font-weight: 600;
 }
 
 @media (max-width: 899px) {
