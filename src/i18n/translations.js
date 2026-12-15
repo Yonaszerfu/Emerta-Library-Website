@@ -46,6 +46,7 @@ export const TRANSLATIONS = {
     // Hero
     heroLocation: "Dire Dawa, Ethiopia",
     heroTitle: "Emerta Library",
+    heroSubtitle: "Yemedemer Tewled Library",
     heroTagline: "A Center of Knowledge and Learning",
     heroTaglineBefore: "A Center of ",
     heroTaglineWord1: "Knowledge",
@@ -390,6 +391,7 @@ export const TRANSLATIONS = {
 
     heroLocation: "ድሬዳዋ፣ ኢትዮጵያ",
     heroTitle: "እመርታ ቤተ መጽሐፍት",
+    heroSubtitle: "የመደመር ትውልድ ቤተ መጻሕፍት",
     heroTagline: "የእውቀት እና የትምህርት ማዕከል",
     heroTaglineBefore: "",
     heroTaglineWord1: "የእውቀት",
@@ -713,6 +715,7 @@ export const TRANSLATIONS = {
 
     heroLocation: "Dirree Dhawaa, Itoophiyaa",
     heroTitle: "Mana Kitaabaa Emerta",
+    heroSubtitle: "Mana Kitaabaa Dhaloota 'Medemer'",
     heroTagline: "Wiirtuu Beekumsaa fi Barumsaa",
     heroTaglineBefore: "Wiirtuu ",
     heroTaglineWord1: "Beekumsaa",
@@ -1037,6 +1040,7 @@ export const TRANSLATIONS = {
 
     heroLocation: "Diridhaba, Itoobiya",
     heroTitle: "Maktabadda Emerta",
+    heroSubtitle: "Maktabadda Jiilka 'Medemer'",
     heroTagline: "Xarunta Aqoonta iyo Waxbarashada",
     heroTaglineBefore: "Xarunta ",
     heroTaglineWord1: "Aqoonta",

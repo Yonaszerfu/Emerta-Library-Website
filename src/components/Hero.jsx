@@ -122,8 +122,8 @@ export default function Hero({ pre = false, animReady = false }) {
           <span className="hero-stagger" style={{ "--i": 2 }}>
             {t("heroTitle")}
           </span>
-          <span className="hero__title-am hero-stagger" lang="am" style={{ "--i": 3 }}>
-            እመርታ ቤተ መጽሐፍት
+          <span className="hero__subtitle" lang={language === "am" ? "am" : undefined}>
+            {t("heroSubtitle")}
           </span>
         </h1>
 
