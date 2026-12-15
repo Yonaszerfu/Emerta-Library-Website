@@ -145,6 +145,39 @@
   overflow-wrap: break-word;
 }
 
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero__title > span:first-child {
+    color: #ffffff;
+    background: linear-gradient(100deg, #fff 0%, #fff 38%, #d4af5a 50%, #fff 62%, #fff 100%);
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroTitleShimmer 3s linear infinite;
+  }
+
+  .hero__title-am {
+    color: #d4af5a;
+    background: linear-gradient(100deg, #d4af5a 0%, #d4af5a 38%, #f5e1a4 50%, #d4af5a 62%, #d4af5a 100%);
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroTitleShimmer 3s linear 0.4s infinite;
+  }
+}
+
+@keyframes heroTitleShimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
 .hero__tagline {
   margin-top: 1.15rem;
   margin-inline: auto;
@@ -307,6 +340,16 @@
   .date-chip {
     animation: none !important;
     will-change: auto;
+  }
+
+  .hero__title > span:first-child,
+  .hero__title-am {
+    animation: none !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #ffffff !important;
   }
 
   .hero.hero-anim-ready .hero-stagger,
