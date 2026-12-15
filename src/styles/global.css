@@ -37,9 +37,9 @@
   --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.7);
 
-  --font-latin: "Inter", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+  --font-latin: "Playfair Display", "Noto Sans Ethiopic", Georgia, serif;
   --font-display: "Playfair Display", "Noto Sans Ethiopic", Georgia, serif;
-  --font-ethiopic: "Noto Sans Ethiopic", "Inter", system-ui, sans-serif;
+  --font-ethiopic: "Noto Sans Ethiopic", "Playfair Display", Georgia, serif;
 
   /* Sharp / Lightly Rounded Architectural Corners (4px–8px) */
   --radius-sm: 0.25rem;
@@ -65,6 +65,7 @@ body {
   margin: 0;
   font-family: var(--font-latin);
   font-size: 1rem;
+  font-weight: 600;
   line-height: 1.65;
   color: var(--text-soft);
   background-color: var(--bg-base);
@@ -85,12 +86,12 @@ html[lang="am"] body {
 
 html:not([lang="am"]) .section-title,
 html:not([lang="am"]) .hero__title {
-  font-family: var(--font-display);
+  font-family: "Playfair Display", "Noto Sans Ethiopic", Georgia, serif;
 }
 
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
-button, input, textarea, select { font: inherit; color: inherit; }
+button, input, textarea, select { font: inherit; font-family: inherit; color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 
@@ -134,7 +135,7 @@ ul, ol { padding: 0; list-style: none; }
   overflow-wrap: break-word;
 }
 .section-subtitle { margin-top: 0.75rem; color: var(--text-muted); font-size: 1rem; overflow-wrap: break-word; }
-.lead-text { font-size: 1.12rem; font-weight: 500; margin-bottom: 1rem; color: var(--text-primary); overflow-wrap: break-word; }
+.lead-text { font-size: 1.12rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-primary); overflow-wrap: break-word; }
 .body-text { color: var(--text-muted); margin-bottom: 1rem; overflow-wrap: break-word; }
 
 /* Buttons */
@@ -171,7 +172,7 @@ ul, ol { padding: 0; list-style: none; }
 .form-input[aria-invalid="true"] { border-color: var(--color-dont); }
 .form-textarea { resize: vertical; min-height: 5.5rem; }
 .form-error { display: block; min-height: 1.1em; margin-top: 0.3rem; font-size: 0.82rem; color: var(--color-dont); }
-.form-status { margin-top: 1rem; font-size: 0.92rem; font-weight: 500; border-radius: var(--radius-sm); }
+.form-status { margin-top: 1rem; font-size: 0.92rem; font-weight: 600; border-radius: var(--radius-sm); }
 .form-status.is-success { padding: 0.85rem 1rem; background: var(--color-do-bg); border: 1px solid rgba(74, 222, 128, 0.35); color: var(--color-do); }
 .form-status.is-error { padding: 0.85rem 1rem; background: var(--color-dont-bg); border: 1px solid rgba(248, 113, 113, 0.35); color: var(--color-dont); }
 

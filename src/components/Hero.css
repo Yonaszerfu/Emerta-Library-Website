@@ -78,7 +78,7 @@
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   will-change: transform;
   animation: dateChipFloat 3s ease-in-out infinite;
 }

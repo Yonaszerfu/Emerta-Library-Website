@@ -1,5 +1,6 @@
 .chatbot-root {
   font-family: var(--font-latin);
+  font-weight: 600;
 }
 .chatbot-root[lang="am"] {
   font-family: var(--font-ethiopic);
@@ -235,7 +236,7 @@
   align-self: flex-end;
   background: var(--accent);
   color: var(--accent-dark-text);
-  font-weight: 500;
+  font-weight: 600;
   border-bottom-right-radius: var(--radius-sm);
 }
 
