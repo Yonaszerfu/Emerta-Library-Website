@@ -4,6 +4,7 @@ import { useInView } from "../hooks/useInView.js";
 import { BOOK_LANG_KEYS, CATEGORY_KEYS } from "../utils/search.js";
 import { getNairobiNow } from "../utils/ethiopianDate.js";
 import { track } from "../utils/analytics.js";
+import { submitToWeb3Forms } from "../utils/web3forms.js";
 import "./BookRequestForm.css";
 
 export default function BookRequestForm({ prefillData, pageLoadTs }) {
@@ -92,19 +93,8 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
     setStatus({ message: "", type: "" });
 
     try {
-      const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
-      if (!accessKey) {
-        throw new Error("Missing Web3Forms access key");
-      }
-
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
+      await submitToWeb3Forms(
+        {
           subject: "New Book Request - Emerta Library",
           from_name: nameVal,
           reference: `#${ref}`,
@@ -116,13 +106,9 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
           book_language: bookLang,
           category,
           notes: notesVal || "N/A"
-        })
-      });
-
-      const result = await response.json().catch(() => null);
-      if (!response.ok || !result?.success) {
-        throw new Error(result?.message || "Failed to send request");
-      }
+        },
+        "book-request"
+      );
 
       setName("");
       setContact("");
@@ -137,13 +123,15 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
       setStatus({ message: t("reqSuccess", { ref }), type: "success" });
 
       track("book_request_submit", { type: reqType, language: payload.language, category: payload.category });
-    } catch {
+    } catch (err) {
+      console.error("Web3Forms [book-request] error:", err);
       try {
         localStorage.setItem("emerta-last-book-request", JSON.stringify(payload));
       } catch {
         /* ignore */
       }
-      setStatus({ message: t("errReqSubmit"), type: "error" });
+      const serverMsg = err?.message ? ` (${err.message})` : "";
+      setStatus({ message: `${t("errReqSubmit")}${serverMsg}`, type: "error" });
     } finally {
       setIsSubmitting(false);
     }

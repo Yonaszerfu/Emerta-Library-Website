@@ -304,6 +304,7 @@ export const TRANSLATIONS = {
     errContactName: "Please enter your name (at least 2 characters).",
     errContactEmail: "Please enter a valid email address.",
     errContactMessage: "Message should be at least 10 characters.",
+    errContactSubmit: "Could not send your message right now. Please try again in a moment.",
     contactSuccess: "Thank you, {name}! Your message has been received.",
 
     // Partners
@@ -597,6 +598,7 @@ export const TRANSLATIONS = {
     errContactName: "እባክዎ ስምዎን ያስገቡ (ቢያንስ 2 ፊደላት)።",
     errContactEmail: "እባክዎ ትክክለኛ ኢሜይል ያስገቡ።",
     errContactMessage: "መልዕክቱ ቢያንስ 10 ፊደላት መሆን አለበት።",
+    errContactSubmit: "መልዕክትዎን አሁን መላክ አልተቻለም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
     contactSuccess: "እናመሰግናለን {name}! መልዕክትዎ ደርሷል።",
 
     partnersKicker: "ማኅበረሰብ እና ድጋፍ",
@@ -887,6 +889,7 @@ export const TRANSLATIONS = {
     errContactName: "Mee maqaa keessan galchaa (yoo xiqqaate qubee 2).",
     errContactEmail: "Mee imeelii sirrii galchaa.",
     errContactMessage: "Ergaan yoo xiqqaate qubee 10 ta'uu qaba.",
+    errContactSubmit: "Amma ergaa keessan erguun hin danda'amne. Mee yeroo muraasa booda irra deebi'ii yaali.",
     contactSuccess: "Galatoomaa {name}! Ergaan keessan nu gaheera.",
 
     partnersKicker: "Hawaasaa fi Deeggarsa",
@@ -1180,6 +1183,7 @@ export const TRANSLATIONS = {
     errContactName: "Fadlan geli magacaaga (ugu yaraan 2 xaraf).",
     errContactEmail: "Fadlan geli cinwaan iimeel oo sax ah.",
     errContactMessage: "Fariintu waa inay ahaataa ugu yaraan 10 xaraf.",
+    errContactSubmit: "Fariintaada lama diri karo hadda. Fadlan cabbaar kaddib mar kale isku day.",
     contactSuccess: "Mahadsanid, {name}! Fariintaada waa la helay.",
 
     partnersKicker: "Bulshada & Taageerada",

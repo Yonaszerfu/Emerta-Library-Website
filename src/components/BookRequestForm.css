@@ -30,7 +30,3 @@
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
 }
-#book-request-form .btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}

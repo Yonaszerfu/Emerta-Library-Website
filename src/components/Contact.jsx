@@ -3,6 +3,7 @@ import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { useInView } from "../hooks/useInView.js";
 import { getFormattedHoursVars } from "../utils/openingHours.js";
 import { track } from "../utils/analytics.js";
+import { submitToWeb3Forms } from "../utils/web3forms.js";
 import "./Contact.css";
 
 export default function Contact() {
@@ -14,27 +15,69 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({ name: "", email: "", message: "" });
-  const [statusMsg, setStatusMsg] = useState("");
+  const [status, setStatus] = useState({ message: "", type: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const hoursVars = useMemo(() => getFormattedHoursVars(language), [language]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const visitorName = name.trim();
+    const visitorEmail = email.trim();
+    const visitorMessage = message.trim();
+
     const nextErrors = {
-      name: name.trim().length >= 2 ? "" : t("errContactName"),
-      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? "" : t("errContactEmail"),
-      message: message.trim().length >= 10 ? "" : t("errContactMessage")
+      name: visitorName.length >= 2 ? "" : t("errContactName"),
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(visitorEmail) ? "" : t("errContactEmail"),
+      message: visitorMessage.length >= 10 ? "" : t("errContactMessage")
     };
     setErrors(nextErrors);
     if (nextErrors.name || nextErrors.email || nextErrors.message) return;
 
-    // Connect Formspree / EmailJS here if adding a backend
-    const visitorName = name.trim();
-    setName("");
-    setEmail("");
-    setMessage("");
-    setStatusMsg(t("contactSuccess", { name: visitorName }));
-    track("contact_submit", { lang: language });
+    setIsSubmitting(true);
+    setStatus({ message: "", type: "" });
+
+    try {
+      await submitToWeb3Forms(
+        {
+          subject: "New Contact Message - Emerta Library",
+          from_name: visitorName,
+          name: visitorName,
+          email: visitorEmail,
+          replyto: visitorEmail,
+          message: visitorMessage
+        },
+        "contact"
+      );
+
+      setName("");
+      setEmail("");
+      setMessage("");
+      setErrors({ name: "", email: "", message: "" });
+      setStatus({ message: t("contactSuccess", { name: visitorName }), type: "success" });
+      track("contact_submit", { lang: language });
+    } catch (err) {
+      console.error("Web3Forms [contact] error:", err);
+      try {
+        localStorage.setItem(
+          "emerta-last-contact-message",
+          JSON.stringify({
+            name: visitorName,
+            email: visitorEmail,
+            message: visitorMessage,
+            submittedAt: new Date().toISOString()
+          })
+        );
+      } catch {
+        /* ignore */
+      }
+      const serverMsg = err?.message ? ` (${err.message})` : "";
+      setStatus({ message: `${t("errContactSubmit")}${serverMsg}`, type: "error" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -133,11 +176,20 @@ export default function Contact() {
               </span>
             </div>
 
-            <button type="submit" className="btn btn--primary btn--full">
-              {t("sendMessage")}
+            <button
+              type="submit"
+              className="btn btn--primary btn--full"
+              disabled={isSubmitting}
+              aria-busy={isSubmitting}
+            >
+              {isSubmitting ? t("reqSendingBtn") : t("sendMessage")}
             </button>
-            <div className={`form-status${statusMsg ? " is-success" : ""}`} role="status" aria-live="polite">
-              {statusMsg}
+            <div
+              className={`form-status${status.type === "success" ? " is-success" : status.type === "error" ? " is-error" : ""}`}
+              role="status"
+              aria-live="polite"
+            >
+              {status.message}
             </div>
           </form>
         </div>
