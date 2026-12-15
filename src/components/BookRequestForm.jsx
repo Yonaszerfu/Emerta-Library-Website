@@ -26,7 +26,6 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
 
   const [errors, setErrors] = useState({ name: "", contact: "", title: "", consent: "" });
   const [status, setStatus] = useState({ message: "", type: "" });
-  const [fallbackLinks, setFallbackLinks] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -78,6 +77,8 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
 
     const payload = {
       ref,
+      name: nameVal,
+      contact: contactVal,
       reqType,
       title: titleVal,
       author: authorVal,
@@ -86,18 +87,6 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
       notes: notesVal,
       submittedAt: new Date().toISOString()
     };
-
-    try {
-      localStorage.setItem("emerta-last-book-request", JSON.stringify(payload));
-    } catch {
-      /* ignore */
-    }
-
-    const summary = `Emerta Library Book ${reqType === "suggest" ? "Suggestion" : "Request"} (${ref})\nTitle: ${payload.title}\nAuthor: ${payload.author || "N/A"}\nLanguage: ${payload.language}\nCategory: ${payload.category}`;
-    setFallbackLinks({
-      mailto: `mailto:alemayehugirum291@gmail.com?subject=${encodeURIComponent(`Book Request ${ref}`)}&body=${encodeURIComponent(summary)}`,
-      telegram: `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(summary)}`
-    });
 
     setIsSubmitting(true);
     setStatus({ message: "", type: "" });
@@ -149,6 +138,11 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
 
       track("book_request_submit", { type: reqType, language: payload.language, category: payload.category });
     } catch {
+      try {
+        localStorage.setItem("emerta-last-book-request", JSON.stringify(payload));
+      } catch {
+        /* ignore */
+      }
       setStatus({ message: t("errReqSubmit"), type: "error" });
     } finally {
       setIsSubmitting(false);
@@ -383,22 +377,6 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
           >
             {status.message}
           </div>
-
-          {fallbackLinks && (
-            <div className="form-fallbacks">
-              <a className="btn btn--outline" href={fallbackLinks.mailto}>
-                {t("reqFallbackMailto")}
-              </a>
-              <a
-                className="btn btn--outline"
-                href={fallbackLinks.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("reqFallbackTelegram")}
-              </a>
-            </div>
-          )}
         </form>
       </div>
     </section>
