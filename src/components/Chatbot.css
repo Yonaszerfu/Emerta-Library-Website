@@ -20,7 +20,53 @@
   place-items: center;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px var(--accent-glow);
+  will-change: transform;
+  animation: chatbotHop 3s ease-in-out infinite;
   transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chatbot-fab__icon {
+  transform-origin: 50% 80%;
+  will-change: transform;
+  animation: chatbotWiggle 3s ease-in-out infinite;
+}
+
+.chatbot-fab.is-open,
+.chatbot-fab:hover,
+.chatbot-fab:focus,
+.chatbot-fab:focus-visible,
+.chatbot-fab.is-open .chatbot-fab__icon,
+.chatbot-fab:hover .chatbot-fab__icon,
+.chatbot-fab:focus .chatbot-fab__icon,
+.chatbot-fab:focus-visible .chatbot-fab__icon {
+  animation: none;
+}
+
+@keyframes chatbotHop {
+  0%, 60%, 76%, 100% {
+    transform: translateY(0);
+  }
+  68% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes chatbotWiggle {
+  0%, 60%, 86%, 100% {
+    transform: rotate(0deg);
+  }
+  65% {
+    transform: rotate(-14deg);
+  }
+  70% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(5deg);
+  }
 }
 
 .chatbot-fab:focus-visible {
@@ -390,6 +436,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .chatbot-fab,
+  .chatbot-fab__icon,
   .chatbot-window,
   .chatbot-dot,
   .chatbot-icon-btn,
@@ -397,5 +444,10 @@
   .chatbot-send {
     animation: none !important;
     transition: none !important;
+  }
+
+  .chatbot-fab,
+  .chatbot-fab__icon {
+    will-change: auto;
   }
 }
