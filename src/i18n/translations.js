@@ -166,8 +166,11 @@ export const TRANSLATIONS = {
     reqNotesPlaceholder: "Edition, course, or why this book would help readers...",
     reqConsentLabel: "I agree to be contacted by Emerta Library staff regarding this request.",
     reqSubmitBtn: "Submit Book Request",
+    reqSendingBtn: "Sending...",
     reqSuccess:
       "Request submitted! Reference #{ref}. Saved locally on this device.",
+    errReqSubmit:
+      "Could not send your request right now. Your details are saved locally—please try again or use Send via Email below.",
     reqFallbackMailto: "Send via Email",
     reqFallbackTelegram: "Share via Telegram",
     errReqName: "Please enter your name (at least 2 characters).",
@@ -469,7 +472,9 @@ export const TRANSLATIONS = {
     reqNotesPlaceholder: "እትም፣ የትምህርት ዓይነት ወይም መጽሐፉ ለምን እንደሚያስፈልግ...",
     reqConsentLabel: "ስለዚህ ጥያቄ የእመርታ ቤተ መጽሐፍት ሠራተኞች እንዲያገኙኝ እስማማለሁ።",
     reqSubmitBtn: "ጥያቄውን ላክ",
+    reqSendingBtn: "በመላክ ላይ...",
     reqSuccess: "ጥያቄዎ ተልኳል! መለያ ቁጥር #{ref}። በዚህ መሣሪያ ላይ ተቀምጧል።",
+    errReqSubmit: "ጥያቄዎን አሁን መላክ አልተቻለም። መረጃዎ በዚህ መሣሪያ ላይ ተቀምጧል—እባክዎ እንደገና ይሞክሩ ወይም ከታች ያለውን የኢሜይል ቁልፍ ይጠቀሙ።",
     reqFallbackMailto: "በኢሜይል ይላኩ",
     reqFallbackTelegram: "በቴሌግራም ያጋሩ",
     errReqName: "እባክዎ ስምዎን ያስገቡ (ቢያንስ 2 ፊደላት)።",
@@ -759,7 +764,9 @@ export const TRANSLATIONS = {
     reqNotesPlaceholder: "Maxxansa, gosa barumsaa ykn faayidaa isaa...",
     reqConsentLabel: "Gaaffii kana irratti hojjettoonni Mana Kitaabaa Emerta akka na quunnaman nan hayyama.",
     reqSubmitBtn: "Gaaffii Kitaabaa Ergi",
+    reqSendingBtn: "Ergaa jira...",
     reqSuccess: "Gaaffiin ergameera! Lakkoofsa wabii #{ref}. Meeshaa kana irratti kuufameera.",
+    errReqSubmit: "Amma gaaffii keessan erguun hin danda'amne. Odeeffannoon keessan meeshaa kana irratti kuufameera—mee irra deebi'ii yaali ykn imeeliidhaan ergi.",
     reqFallbackMailto: "Imeeliidhaan Ergi",
     reqFallbackTelegram: "Telegraamiidhaan Qoodi",
     errReqName: "Mee maqaa keessan galchaa (yoo xiqqaate qubee 2).",
@@ -1050,8 +1057,11 @@ export const TRANSLATIONS = {
     reqNotesPlaceholder: "Daabacaadda, maadada, ama sababta uu buuggan u caawinayo akhristayaasha...",
     reqConsentLabel: "Waxaan oggolahay in shaqaalaha Maktabadda Emerta ila soo xiriiraan.",
     reqSubmitBtn: "Dir Codsiga Buugga",
+    reqSendingBtn: "Waa la dirayaa...",
     reqSuccess:
       "Codsiga waa la diray! Tixraac #{ref}. Waxaa lagu keydiyay qalabkan.",
+    errReqSubmit:
+      "Codsigaaga lama diri karo hadda. Xogtaada waxaa lagu keydiyay qalabkan—fadlan mar kale isku day ama ku dir iimeelka hoose.",
     reqFallbackMailto: "Ku dir Iimeel",
     reqFallbackTelegram: "Ku wadaag Telegram",
     errReqName: "Fadlan geli magacaaga (ugu yaraan 2 xaraf).",

@@ -24,3 +24,7 @@
   flex-wrap: wrap;
   gap: 0.65rem;
 }
+#book-request-form .btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

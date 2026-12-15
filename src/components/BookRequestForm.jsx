@@ -27,6 +27,7 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
   const [errors, setErrors] = useState({ name: "", contact: "", title: "", consent: "" });
   const [status, setStatus] = useState({ message: "", type: "" });
   const [fallbackLinks, setFallbackLinks] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!prefillData) return;
@@ -43,8 +44,9 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
     return () => clearTimeout(timer);
   }, [prefillData]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (honeypot.trim() !== "") return;
 
     if (Date.now() - pageLoadTs < 2500) {
@@ -71,15 +73,17 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
     const todayIso = getNairobiNow().isoDate.replace(/-/g, "");
     const rand = Math.floor(1000 + Math.random() * 9000);
     const ref = `EMR-${todayIso}-${rand}`;
+    const authorVal = author.trim();
+    const notesVal = notes.trim();
 
     const payload = {
       ref,
       reqType,
       title: titleVal,
-      author: author.trim(),
+      author: authorVal,
       language: bookLang,
       category,
-      notes: notes.trim(),
+      notes: notesVal,
       submittedAt: new Date().toISOString()
     };
 
@@ -91,23 +95,64 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
 
     const summary = `Emerta Library Book ${reqType === "suggest" ? "Suggestion" : "Request"} (${ref})\nTitle: ${payload.title}\nAuthor: ${payload.author || "N/A"}\nLanguage: ${payload.language}\nCategory: ${payload.category}`;
     setFallbackLinks({
-      mailto: `mailto:library@emertalibrary.example.org?subject=${encodeURIComponent(`Book Request ${ref}`)}&body=${encodeURIComponent(summary)}`,
+      mailto: `mailto:alemayehugirum291@gmail.com?subject=${encodeURIComponent(`Book Request ${ref}`)}&body=${encodeURIComponent(summary)}`,
       telegram: `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(summary)}`
     });
 
-    setName("");
-    setContact("");
-    setReqType("suggest");
-    setBookTitle("");
-    setAuthor("");
-    setBookLang(BOOK_LANG_KEYS[0][0]);
-    setCategory(CATEGORY_KEYS[0][0]);
-    setNotes("");
-    setConsent(false);
-    setErrors({ name: "", contact: "", title: "", consent: "" });
-    setStatus({ message: t("reqSuccess", { ref }), type: "success" });
+    setIsSubmitting(true);
+    setStatus({ message: "", type: "" });
 
-    track("book_request_submit", { type: reqType, language: payload.language, category: payload.category });
+    try {
+      const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+      if (!accessKey) {
+        throw new Error("Missing Web3Forms access key");
+      }
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "New Book Request - Emerta Library",
+          from_name: nameVal,
+          reference: `#${ref}`,
+          name: nameVal,
+          contact: contactVal,
+          request_type: reqType === "suggest" ? "Suggest a new book" : "Request an existing book",
+          book_title: titleVal,
+          author: authorVal || "N/A",
+          book_language: bookLang,
+          category,
+          notes: notesVal || "N/A"
+        })
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Failed to send request");
+      }
+
+      setName("");
+      setContact("");
+      setReqType("suggest");
+      setBookTitle("");
+      setAuthor("");
+      setBookLang(BOOK_LANG_KEYS[0][0]);
+      setCategory(CATEGORY_KEYS[0][0]);
+      setNotes("");
+      setConsent(false);
+      setErrors({ name: "", contact: "", title: "", consent: "" });
+      setStatus({ message: t("reqSuccess", { ref }), type: "success" });
+
+      track("book_request_submit", { type: reqType, language: payload.language, category: payload.category });
+    } catch {
+      setStatus({ message: t("errReqSubmit"), type: "error" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -322,8 +367,13 @@ export default function BookRequestForm({ prefillData, pageLoadTs }) {
             </span>
           </div>
 
-          <button type="submit" className="btn btn--primary btn--full">
-            {t("reqSubmitBtn")}
+          <button
+            type="submit"
+            className="btn btn--primary btn--full"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
+            {isSubmitting ? t("reqSendingBtn") : t("reqSubmitBtn")}
           </button>
 
           <div
