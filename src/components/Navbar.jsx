@@ -29,9 +29,11 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef(null);
   const moreRef = useRef(null);
 
   useClickOutside(moreRef, () => setMoreOpen(false), moreOpen);
+  useClickOutside(headerRef, () => setMobileOpen(false), mobileOpen);
 
   useEffect(() => {
     function handleScroll() {
@@ -68,7 +70,7 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
   };
 
   return (
-    <header className={headerClasses} id="top">
+    <header ref={headerRef} className={headerClasses} id="top">
       <nav className="navbar container" aria-label="Primary Navigation">
         <a className="brand" href="#hero" aria-label="Emerta Library Home">
           <span className="brand__mark" aria-hidden="true">
@@ -136,7 +138,12 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
         </div>
 
         <div className="nav-controls">
-          <LanguageDropdown onOpen={() => setMoreOpen(false)} />
+          <LanguageDropdown
+            onOpen={() => {
+              setMoreOpen(false);
+              setMobileOpen(false);
+            }}
+          />
 
           <button
             type="button"
@@ -145,7 +152,10 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
             aria-controls="primary-nav"
-            onClick={() => setMobileOpen((v) => !v)}
+            onClick={() => {
+              setMoreOpen(false);
+              setMobileOpen((v) => !v);
+            }}
           >
             <span className="hamburger" aria-hidden="true">
               <span />

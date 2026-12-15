@@ -60,32 +60,35 @@
 
 /* Mobile Drawer */
 .nav-menu {
-  position: fixed;
-  top: var(--header-h);
+  position: absolute;
+  top: 100%;
   left: 0;
   right: 0;
   max-height: calc(100vh - var(--header-h));
+  max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
   background-color: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
-  padding: 1rem 1.25rem;
+  padding: 0.9rem 1.15rem 1.15rem;
   transform: translateY(-120%);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: transform var(--transition), opacity var(--transition), visibility var(--transition);
   box-shadow: var(--shadow-lg);
 }
-.nav-menu.is-open { transform: translateY(0); opacity: 1; visibility: visible; }
-.nav-links { display: flex; flex-direction: column; gap: 0.25rem; }
+.nav-menu.is-open { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
+.nav-links { display: flex; flex-direction: column; gap: 0.3rem; }
 .nav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   width: 100%;
-  padding: 0.55rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--text-muted);
   background: transparent;
@@ -101,7 +104,22 @@
 }
 
 .nav-more__btn { display: none; }
-.nav-more__menu { display: flex; flex-direction: column; gap: 0.25rem; }
+.nav-more__menu { display: flex; flex-direction: column; gap: 0.3rem; }
+
+@media (max-width: 1079px) {
+  .nav-more {
+    margin-top: 0.35rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 399px) {
+  .brand { gap: 0.4rem; }
+  .brand__mark { width: 2rem; height: 2rem; }
+  .brand__title { font-size: 0.88rem; }
+  .nav-controls { gap: 0.35rem; }
+}
 
 .icon-btn {
   display: grid;
@@ -127,6 +145,7 @@
     transform: none;
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     max-height: none;
     overflow: visible;
     background: transparent;
@@ -135,7 +154,7 @@
     box-shadow: none;
   }
   .nav-links { flex-direction: row; align-items: center; gap: 0.15rem; }
-  .nav-link { width: auto; padding: 0.42rem 0.62rem; font-size: 0.86rem; white-space: nowrap; }
+  .nav-link { width: auto; min-height: auto; padding: 0.42rem 0.62rem; font-size: 0.86rem; white-space: nowrap; }
   .nav-link.is-active { box-shadow: inset 0 -2px 0 var(--accent); background: transparent; }
 
   .nav-more { position: relative; }

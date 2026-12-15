@@ -62,3 +62,16 @@
   font-weight: 600;
   padding-bottom: 0.15rem;
 }
+
+@media (max-width: 899px) {
+  .faq-link {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 479px) {
+  .faq-trigger { padding: 1rem; }
+  .faq-panel__content { padding: 0 1rem 1rem; }
+}

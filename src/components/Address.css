@@ -67,7 +67,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-sm);
   background: #000000;
@@ -117,6 +117,16 @@
   font-size: 0.95rem;
   font-weight: 600;
   max-width: 24rem;
+}
+
+@media (max-width: 899px) {
+  .plus-code-btn {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.5rem;
+    margin-left: -0.5rem;
+  }
 }
 
 @media (min-width: 900px) {

@@ -69,6 +69,7 @@ body {
   color: var(--text-soft);
   background-color: var(--bg-base);
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -87,7 +88,7 @@ html:not([lang="am"]) .hero__title {
   font-family: var(--font-display);
 }
 
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; }
@@ -115,12 +116,12 @@ ul, ol { padding: 0; list-style: none; }
    -------------------------------------------------------------------------- */
 .container { width: 100%; max-width: 73.75rem; margin-inline: auto; padding-inline: 1rem; }
 .container--narrow { max-width: 52rem; }
-.section { padding-block: 4rem; position: relative; border-top: 1px solid var(--border); }
+.section { padding-block: 2.75rem; position: relative; border-top: 1px solid var(--border); }
 .surface--base { background-color: var(--bg-section-a); }
 .surface--elevated { background-color: var(--bg-section-b); }
 .surface--deep { background-color: var(--bg-deep); }
 
-.section-header { margin-bottom: 2.25rem; }
+.section-header { margin-bottom: 1.75rem; }
 .section-header--center { text-align: center; max-width: 42rem; margin-inline: auto; }
 .section-kicker {
   display: inline-block; font-size: 0.78rem; font-weight: 700;
@@ -128,16 +129,18 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--accent-text); margin-bottom: 0.55rem;
 }
 .section-title {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-size: clamp(1.38rem, 3.2vw, 2.35rem);
   font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-primary);
+  overflow-wrap: break-word;
 }
-.section-subtitle { margin-top: 0.75rem; color: var(--text-muted); font-size: 1rem; }
-.lead-text { font-size: 1.12rem; font-weight: 500; margin-bottom: 1rem; color: var(--text-primary); }
-.body-text { color: var(--text-muted); margin-bottom: 1rem; }
+.section-subtitle { margin-top: 0.75rem; color: var(--text-muted); font-size: 1rem; overflow-wrap: break-word; }
+.lead-text { font-size: 1.12rem; font-weight: 500; margin-bottom: 1rem; color: var(--text-primary); overflow-wrap: break-word; }
+.body-text { color: var(--text-muted); margin-bottom: 1rem; overflow-wrap: break-word; }
 
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem;
   padding: 0.78rem 1.35rem; border-radius: var(--radius-sm);
   font-weight: 600; font-size: 0.94rem; border: 1.5px solid transparent;
   cursor: pointer;
@@ -152,15 +155,16 @@ ul, ol { padding: 0; list-style: none; }
 .form-card {
   background: var(--bg-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 1.75rem 1.35rem; box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg); padding: 1.25rem 1rem; box-shadow: var(--shadow-sm);
 }
 .form-grid-2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-.form-group { margin-bottom: 1.1rem; }
+.form-group { margin-bottom: 1.1rem; min-width: 0; }
 .form-fieldset { border: 0; padding: 0; }
 .form-label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-soft); }
 .required-mark { color: var(--color-dont); }
 .form-input {
   width: 100%; padding: 0.72rem 0.9rem; border-radius: var(--radius-sm);
+  font-size: 1rem;
   border: 1.5px solid var(--border-strong); background: var(--bg-input); color: var(--text-primary);
 }
 .form-input[aria-invalid="true"] { border-color: var(--color-dont); }
@@ -181,7 +185,14 @@ ul, ol { padding: 0; list-style: none; }
 .reveal { opacity: 0; transform: translateY(1.25rem); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
+@media (max-width: 899px) {
+  .btn--sm { min-height: 2.75rem; padding: 0.55rem 0.95rem; }
+}
+
 @media (min-width: 600px) {
+  .section { padding-block: 3.5rem; }
+  .section-header { margin-bottom: 2.25rem; }
+  .form-card { padding: 1.75rem 1.35rem; }
   .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
 }
 

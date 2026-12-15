@@ -79,6 +79,13 @@
   background: var(--accent);
 }
 
+@media (max-width: 479px) {
+  .timeline { padding-left: 0.85rem; }
+  .timeline::before { left: 0.85rem; }
+  .timeline__item { padding-left: 1.9rem; }
+  .quote-card { padding: 1.35rem 1.1rem; }
+}
+
 @media (min-width: 900px) {
   .history-layout {
     grid-template-columns: 1fr 1fr;

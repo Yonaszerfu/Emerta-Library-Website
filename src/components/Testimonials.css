@@ -68,8 +68,8 @@
   gap: 0.9rem;
 }
 .slider__btn {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--bg-card);
@@ -77,7 +77,7 @@
   place-items: center;
   cursor: pointer;
 }
-.slider__dots { display: flex; gap: 0.45rem; }
+.slider__dots { display: flex; gap: 0.6rem; }
 .slider__dot {
   width: 0.6rem;
   height: 0.6rem;
@@ -90,4 +90,10 @@
 .slider__dot[aria-selected="true"] {
   width: 1.6rem;
   background: var(--accent);
+}
+
+@media (max-width: 479px) {
+  .testimonial-card {
+    padding: 1.5rem 1.1rem;
+  }
 }

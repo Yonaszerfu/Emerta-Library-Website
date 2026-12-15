@@ -56,3 +56,21 @@
   place-items: center;
   cursor: pointer;
 }
+
+@media (max-width: 899px) {
+  .announcement-banner__close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .announcement-banner__inner {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.65rem;
+  }
+  .announcement-banner__text {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
