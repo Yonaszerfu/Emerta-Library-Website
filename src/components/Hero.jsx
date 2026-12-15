@@ -115,6 +115,7 @@ export default function Hero({ pre = false, animReady = false }) {
         <p className="hero__eyebrow hero-stagger" style={{ "--i": 1 }}>
           <span className="accent-rule" aria-hidden="true" />
           <span>{t("heroLocation")}</span>
+          <span className="accent-rule" aria-hidden="true" />
         </p>
 
         <h1 className="hero__title" id="hero-title">

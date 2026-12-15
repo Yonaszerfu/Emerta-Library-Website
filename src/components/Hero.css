@@ -17,10 +17,12 @@
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-height: clamp(30rem, 76svh, 48rem);
   overflow: hidden;
   margin-top: calc(-1 * var(--header-h) - 0.7rem);
-  padding-top: calc(var(--header-h) + 0.7rem + clamp(2.75rem, 7.5vw, 6.25rem));
-  padding-bottom: clamp(2.75rem, 7.5vw, 6.25rem);
+  padding-top: calc(var(--header-h) + 0.7rem + clamp(2.75rem, 6.5vw, 5.5rem));
+  padding-bottom: clamp(2.75rem, 6.5vw, 5.5rem);
   background-color: transparent;
 }
 
@@ -44,8 +46,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.5) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.8) 100%);
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.84) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.82) 100%);
 }
 
 .hero__content {
@@ -53,12 +55,18 @@
   z-index: 1;
   width: 100%;
   min-width: 0;
-  max-width: 49rem;
+  max-width: 56.25rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .date-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   flex-wrap: wrap;
   padding: 0.45rem 0.9rem;
@@ -77,8 +85,9 @@
 }
 
 .hero__eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.82rem;
@@ -99,7 +108,9 @@
 .hero__title {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.4rem;
+  width: 100%;
   font-size: clamp(1.75rem, 6vw, 4.1rem);
   font-weight: 800;
   line-height: 1.08;
@@ -118,17 +129,40 @@
 
 .hero__tagline {
   margin-top: 1.15rem;
+  margin-inline: auto;
   font-size: clamp(0.98rem, 2vw, 1.3rem);
-  color: #d6dce4;
-  max-width: 34rem;
+  color: #e2e8f0;
+  max-width: 42rem;
   overflow-wrap: break-word;
 }
 
 .hero__actions {
   margin-top: 2rem;
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.hero__actions .btn {
+  width: 100%;
+  max-width: 20rem;
+  min-height: 2.875rem;
+  padding: 0.78rem 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero__actions .btn {
+    width: auto;
+    max-width: none;
+  }
 }
 
 .hero__media .img-placeholder-fallback {
@@ -140,8 +174,8 @@
 /* Soft gold atmospheric glow behind the library building */
 .hero__glow {
   position: absolute;
-  right: -8%;
-  top: 8%;
+  left: 50%;
+  top: 50%;
   width: clamp(18rem, 48vw, 40rem);
   height: clamp(18rem, 48vw, 40rem);
   border-radius: 50%;
@@ -155,7 +189,7 @@
   z-index: 0;
   pointer-events: none;
   opacity: 0.55;
-  transform: scale(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 
 /* Architectural warm window lights accenting the upper facade */
@@ -237,7 +271,7 @@
 
 .hero.pre .hero__glow {
   opacity: 0;
-  transform: scale(0.6);
+  transform: translate(-50%, -50%) scale(0.6);
 }
 
 .hero.pre .hero__light {
