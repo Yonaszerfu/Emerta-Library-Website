@@ -285,7 +285,7 @@ export const TRANSLATIONS = {
     galleryKicker: "Inside & Out",
     galleryHeading: "Architectural Gallery",
     gallerySubtitle:
-      "Explore the exterior architecture, reading halls, and study spaces of Emerta Library. Click any photo to enlarge.",
+      "Explore the exterior architecture, reading halls, and study spaces of Emerta Library.",
 
     // Contact
     contactKicker: "Get In Touch",
@@ -579,7 +579,7 @@ export const TRANSLATIONS = {
     galleryKicker: "ውስጥ እና ውጭ",
     galleryHeading: "የቤተ መጽሐፍቱ ስዕሎች",
     gallerySubtitle:
-      "የእመርታ ቤተ መጽሐፍትን ሕንፃ እና የንባብ አዳራሾች ይመልከቱ። ለማጉላት ማንኛውንም ፎቶ ይጫኑ።",
+      "የእመርታ ቤተ መጽሐፍትን ሕንፃ እና የንባብ አዳራሾች ይመልከቱ።",
 
     contactKicker: "መልዕክት ይላኩ",
     contactHeading: "ያግኙን",
@@ -869,7 +869,7 @@ export const TRANSLATIONS = {
     galleryKicker: "Keessaa fi Alaa",
     galleryHeading: "Suuraalee Mana Kitaabaa",
     gallerySubtitle:
-      "Ijaarsa alaa, galma dubbisaa fi bakka qo'annoo Mana Kitaabaa Emerta ilaalaa. Guddisuuf suuraa tuqaa.",
+      "Ijaarsa alaa, galma dubbisaa fi bakka qo'annoo Mana Kitaabaa Emerta ilaalaa.",
 
     contactKicker: "Nu Quunnamaa",
     contactHeading: "Nu Quunnamaa",
@@ -1162,7 +1162,7 @@ export const TRANSLATIONS = {
     galleryKicker: "Gudaha & Dibadda",
     galleryHeading: "Sawirrada Dhismaha",
     gallerySubtitle:
-      "Sahmi dhismaha dibadda, hoolalka akhriska, iyo goobaha waxbarashada ee Maktabadda Emerta. Guji sawir kasta si aad u weyneyso.",
+      "Sahmi dhismaha dibadda, hoolalka akhriska, iyo goobaha waxbarashada ee Maktabadda Emerta.",
 
     contactKicker: "Nala Soo Xiriir",
     contactHeading: "Nala Soo Xiriir",

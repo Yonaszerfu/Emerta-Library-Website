@@ -47,8 +47,6 @@
 .faq-item,
 .faq-trigger,
 .faq-trigger__icon,
-.gallery-trigger img,
-.gallery-overlay,
 .date-badge,
 .date-badge__day,
 .date-badge__month,
@@ -60,9 +58,7 @@
 .plus-code-btn,
 .back-to-top,
 .announcement-banner__close,
-.icon-btn,
-.lightbox__close,
-.lightbox__nav {
+.icon-btn {
   transition:
     color var(--hover-transition),
     border-color var(--hover-transition),
@@ -96,15 +92,12 @@
 .search-box__mic,
 .modal__close,
 .faq-trigger,
-.gallery-trigger,
 .slider__btn,
 .slider__dot,
 .hours-schedule__row,
 .back-to-top,
 .announcement-banner__close,
-.icon-btn,
-.lightbox__close,
-.lightbox__nav {
+.icon-btn {
   cursor: pointer;
 }
 .plus-code-btn { cursor: copy; }
@@ -158,15 +151,12 @@
 .search-box__mic:focus-visible,
 .modal__close:focus-visible,
 .faq-trigger:focus-visible,
-.gallery-trigger:focus-visible,
 .slider__btn:focus-visible,
 .slider__dot:focus-visible,
 .plus-code-btn:focus-visible,
 .back-to-top:focus-visible,
 .announcement-banner__close:focus-visible,
 .icon-btn:focus-visible,
-.lightbox__close:focus-visible,
-.lightbox__nav:focus-visible,
 .map-box__open-link:focus-visible,
 .map-fallback__link:focus-visible {
   outline: 2px solid var(--accent);
@@ -188,8 +178,6 @@
 .announcement-banner a:focus-visible::after {
   transform: scaleX(1);
 }
-.gallery-trigger:focus-visible img { transform: scale(1.06); }
-.gallery-trigger:focus-visible .gallery-overlay { opacity: 1; }
 .hover-card:focus-visible .partner-card__logo-box img { filter: grayscale(0%); opacity: 1; }
 .lang-dropdown__item:focus-visible { background-color: var(--accent-soft); color: var(--accent); }
 
@@ -215,8 +203,6 @@
 .announcement-banner__close:active,
 .icon-btn:active,
 .modal__close:active,
-.lightbox__close:active,
-.lightbox__nav:active,
 .plus-code-btn:active {
   transform: translateY(1px) scale(0.98);
 }
@@ -348,14 +334,6 @@
     border-color: var(--accent);
   }
 
-  /* Gallery images & overlay */
-  .gallery-trigger:hover img {
-    transform: scale(1.06);
-  }
-  .gallery-trigger:hover .gallery-overlay {
-    opacity: 1;
-  }
-
   /* Testimonial slider arrows & dots */
   .slider__btn:hover {
     border-color: var(--accent);
@@ -386,10 +364,8 @@
     color: var(--accent-hover);
   }
 
-  /* Back to top & Lightbox buttons */
-  .back-to-top:hover,
-  .lightbox__close:hover,
-  .lightbox__nav:hover {
+  /* Back to top button */
+  .back-to-top:hover {
     background-color: var(--accent);
     border-color: var(--accent);
     color: var(--accent-dark-text);
@@ -425,8 +401,6 @@
   .hover-card:hover .testimonial-card__avatar,
   .hover-card:hover .partner-card__mark,
   .hours-schedule__row:hover .hours-schedule__icon,
-  .gallery-trigger:hover img,
-  .gallery-trigger:focus-visible img,
   .btn:active,
   .hover-btn:active {
     transform: none !important;
