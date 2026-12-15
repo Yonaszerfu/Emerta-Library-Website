@@ -58,7 +58,6 @@
 .hours-schedule__icon,
 .hours-schedule__value,
 .plus-code-btn,
-.social-link,
 .back-to-top,
 .announcement-banner__close,
 .icon-btn,
@@ -101,7 +100,6 @@
 .slider__btn,
 .slider__dot,
 .hours-schedule__row,
-.social-link,
 .back-to-top,
 .announcement-banner__close,
 .icon-btn,
@@ -164,7 +162,6 @@
 .slider__btn:focus-visible,
 .slider__dot:focus-visible,
 .plus-code-btn:focus-visible,
-.social-link:focus-visible,
 .back-to-top:focus-visible,
 .announcement-banner__close:focus-visible,
 .icon-btn:focus-visible,
@@ -214,7 +211,6 @@
 .tab-btn:active,
 .lang-dropdown__btn:active,
 .slider__btn:active,
-.social-link:active,
 .back-to-top:active,
 .announcement-banner__close:active,
 .icon-btn:active,
@@ -390,15 +386,6 @@
     color: var(--accent-hover);
   }
 
-  /* Social icons in footer */
-  .social-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 14px var(--accent-soft);
-  }
-
   /* Back to top & Lightbox buttons */
   .back-to-top:hover,
   .lightbox__close:hover,
@@ -440,7 +427,6 @@
   .hours-schedule__row:hover .hours-schedule__icon,
   .gallery-trigger:hover img,
   .gallery-trigger:focus-visible img,
-  .social-link:hover,
   .btn:active,
   .hover-btn:active {
     transform: none !important;

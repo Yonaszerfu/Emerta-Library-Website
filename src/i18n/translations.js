@@ -318,7 +318,6 @@ export const TRANSLATIONS = {
     // Footer
     footerDesc: "A Center of Knowledge and Learning on Sabiyan Road, Dire Dawa, Ethiopia.",
     footerLinksTitle: "Quick Links",
-    footerSocialTitle: "Connect",
     footerPrivacyNote:
       "We use privacy-friendly analytics that do not use cookies or track you personally.",
     footerTodayLabel: "Today in Dire Dawa: {date}",
@@ -610,7 +609,6 @@ export const TRANSLATIONS = {
 
     footerDesc: "በሳቢያን መንገድ፣ ድሬዳዋ፣ ኢትዮጵያ የሚገኝ የእውቀት እና የትምህርት ማዕከል",
     footerLinksTitle: "ፈጣን ማገናኛዎች",
-    footerSocialTitle: "ይከተሉን",
     footerPrivacyNote: "ኩኪ የማይጠቀም እና የግል መረጃ የማይከታተል የግላዊነት ጥበቃ ትንታኔ እንጠቀማለን።",
     footerTodayLabel: "ዛሬ በድሬዳዋ፡ {date}",
     backToTop: "ወደ ላይ ተመለስ",
@@ -901,7 +899,6 @@ export const TRANSLATIONS = {
 
     footerDesc: "Wiirtuu Beekumsaa fi Barumsaa Daandii Saabiyaan, Dirree Dhawaa, Itoophiyaa.",
     footerLinksTitle: "Geessituu Ariifachiisaa",
-    footerSocialTitle: "Nu Hordofaa",
     footerPrivacyNote:
       "Xiinxala iccitii eegu kan kuukiis hin fayyadamnee fi dhuunfaan isin hin hordofne fayyadamna.",
     footerTodayLabel: "Har'a Dirree Dhawaatti: {date}",
@@ -1195,7 +1192,6 @@ export const TRANSLATIONS = {
 
     footerDesc: "Xarunta Aqoonta iyo Waxbarashada ee Waddada Sabiyan, Diridhaba, Itoobiya.",
     footerLinksTitle: "Xiriiriyeyaal Degdeg ah",
-    footerSocialTitle: "Nala Xiriir",
     footerPrivacyNote:
       "Waxaan isticmaalnaa xog-ururin ilaalisa asturnaanta oo aan isticmaalin cookies ama aan si gaar ah kuula socon.",
     footerTodayLabel: "Maanta Diridhaba: {date}",
