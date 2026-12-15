@@ -23,6 +23,7 @@ import Contact from "./components/Contact.jsx";
 import Partners from "./components/Partners.jsx";
 import Footer from "./components/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import Chatbot from "./components/Chatbot.jsx";
 
 function AppShell() {
   const { t } = useLanguage();
@@ -131,6 +132,7 @@ function AppShell() {
 
       <Footer />
       <BackToTop />
+      <Chatbot />
     </>
   );
 }

@@ -322,7 +322,27 @@ export const TRANSLATIONS = {
       "We use privacy-friendly analytics that do not use cookies or track you personally.",
     footerTodayLabel: "Today in Dire Dawa: {date}",
     backToTop: "Back to top",
-    introLiveWelcome: "Welcome to Emerta Library"
+    introLiveWelcome: "Welcome to Emerta Library",
+
+    // AI Assistant Chatbot
+    chatOpenLabel: "Open Emerta Library AI assistant",
+    chatCloseLabel: "Close chat",
+    chatClearLabel: "Clear chat",
+    chatTitle: "Emerta Library Assistant",
+    chatSubtitle: "Ask about hours, location, rules & books",
+    chatGreeting:
+      "Hello! I'm the Emerta Library assistant. Ask me about opening hours, directions, rules, events, or book suggestions.",
+    chatInputPlaceholder: "Ask a question about the library...",
+    chatSendLabel: "Send message",
+    chatTypingLabel: "Assistant is typing...",
+    chatDisclaimer: "AI can make mistakes. Please confirm important details with library staff.",
+    chatErrorGeneric: "Sorry, I could not get a reply right now. Please try again or use the Contact section below.",
+    chatErrorTooLong: "Please keep your message under 500 characters.",
+    chatErrorRateLimit: "Too many messages right now. Please wait a moment and try again.",
+    chatChipHours: "What are your opening hours?",
+    chatChipFind: "How do I find the library?",
+    chatChipRequest: "How can I request a book?",
+    chatChipRules: "What are the library rules?"
   },
 
   am: {
@@ -612,7 +632,26 @@ export const TRANSLATIONS = {
     footerPrivacyNote: "ኩኪ የማይጠቀም እና የግል መረጃ የማይከታተል የግላዊነት ጥበቃ ትንታኔ እንጠቀማለን።",
     footerTodayLabel: "ዛሬ በድሬዳዋ፡ {date}",
     backToTop: "ወደ ላይ ተመለስ",
-    introLiveWelcome: "እንኳን ወደ እመርታ ቤተ መጽሐፍት በደህና መጡ"
+    introLiveWelcome: "እንኳን ወደ እመርታ ቤተ መጽሐፍት በደህና መጡ",
+
+    chatOpenLabel: "የእመርታ ቤተ መጽሐፍት ረዳትን ይክፈቱ",
+    chatCloseLabel: "ውይይቱን ዝጋ",
+    chatClearLabel: "ውይይቱን አጽዳ",
+    chatTitle: "የእመርታ ቤተ መጽሐፍት ረዳት",
+    chatSubtitle: "ስለ ሰዓታት፣ አድራሻ፣ ደንቦች እና መጻሕፍት ይጠይቁ",
+    chatGreeting:
+      "ሰላም! የእመርታ ቤተ መጽሐፍት ረዳት ነኝ። ስለ የሥራ ሰዓታት፣ አድራሻ፣ ደንቦች፣ ዝግጅቶች ወይም የመጻሕፍት ጥቆማ ይጠይቁኝ።",
+    chatInputPlaceholder: "ስለ ቤተ መጽሐፍቱ ጥያቄዎን ይጻፉ...",
+    chatSendLabel: "መልዕክት ላክ",
+    chatTypingLabel: "ረዳቱ እየጻፈ ነው...",
+    chatDisclaimer: "AI ስህተት ሊሠራ ይችላል። እባክዎ አስፈላጊ መረጃዎችን ከቤተ መጽሐፍቱ ሠራተኞች ጋር ያረጋግጡ።",
+    chatErrorGeneric: "ይቅርታ፣ አሁን መልስ ማግኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ ወይም ከታች ያለውን የመገኛ ክፍል ይጠቀሙ።",
+    chatErrorTooLong: "እባክዎ መልዕክትዎን ከ500 ፊደላት በታች ያድርጉ።",
+    chatErrorRateLimit: "በጣም ብዙ መልዕክቶች ተልከዋል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    chatChipHours: "የሥራ ሰዓታት ስንት ናቸው?",
+    chatChipFind: "ቤተ መጽሐፍቱ የት ይገኛል?",
+    chatChipRequest: "መጽሐፍ እንዴት መጠየቅ እችላለሁ?",
+    chatChipRules: "የቤተ መጽሐፍቱ ደንቦች ምንድን ናቸው?"
   },
 
   om: {
@@ -903,7 +942,26 @@ export const TRANSLATIONS = {
       "Xiinxala iccitii eegu kan kuukiis hin fayyadamnee fi dhuunfaan isin hin hordofne fayyadamna.",
     footerTodayLabel: "Har'a Dirree Dhawaatti: {date}",
     backToTop: "Gara oliitti deebi'i",
-    introLiveWelcome: "Gara Mana Kitaabaa Emertatti baga nagaan dhuftan"
+    introLiveWelcome: "Gara Mana Kitaabaa Emertatti baga nagaan dhuftan",
+
+    chatOpenLabel: "Gargaaraa AI Mana Kitaabaa Emerta bani",
+    chatCloseLabel: "Haasaa cufi",
+    chatClearLabel: "Haasaa haqi",
+    chatTitle: "Gargaaraa Mana Kitaabaa Emerta",
+    chatSubtitle: "Waa'ee sa'aatii, teessoo, seerotaa fi kitaabotaa gaafadhaa",
+    chatGreeting:
+      "Akkam! Ani gargaaraa Mana Kitaabaa Emertati. Waa'ee sa'aatii hojii, kallattii, seerota, sagantaalee ykn yaada kitaabaa na gaafadhaa.",
+    chatInputPlaceholder: "Waa'ee mana kitaabaa gaaffii keessan barreessaa...",
+    chatSendLabel: "Ergaa ergi",
+    chatTypingLabel: "Gargaaraan barreessaa jira...",
+    chatDisclaimer: "AI dogoggora uumuu danda'a. Mee odeeffannoo barbaachisaa hojjettoota mana kitaabaa waliin mirkaneessaa.",
+    chatErrorGeneric: "Dhiifama, amma deebii argachuun hin danda'amne. Mee irra deebi'ii yaali ykn kutaa Nu Quunnamaa gadii fayyadami.",
+    chatErrorTooLong: "Mee ergaa keessan qubee 500 gadi taasisaa.",
+    chatErrorRateLimit: "Yeroo ammaa ergaan baay'ateera. Mee yeroo muraasa eegaa irra deebi'ii yaali.",
+    chatChipHours: "Sa'aatiin hojii maal fa'i?",
+    chatChipFind: "Mana kitaabaa akkamitti argadha?",
+    chatChipRequest: "Kitaaba akkamitti gaafachuu danda'a?",
+    chatChipRules: "Seeronni mana kitaabaa maal fa'i?"
   },
 
   so: {
@@ -1196,7 +1254,26 @@ export const TRANSLATIONS = {
       "Waxaan isticmaalnaa xog-ururin ilaalisa asturnaanta oo aan isticmaalin cookies ama aan si gaar ah kuula socon.",
     footerTodayLabel: "Maanta Diridhaba: {date}",
     backToTop: "Ku laabo kor",
-    introLiveWelcome: "Ku soo dhawoow Maktabadda Emerta"
+    introLiveWelcome: "Ku soo dhawoow Maktabadda Emerta",
+
+    chatOpenLabel: "Fur kaaliyaha AI ee Maktabadda Emerta",
+    chatCloseLabel: "Xir wada-sheekeysiga",
+    chatClearLabel: "Nadiifi wada-sheekeysiga",
+    chatTitle: "Kaaliyaha Maktabadda Emerta",
+    chatSubtitle: "Weydii saacadaha, goobta, shuruucda & buugaagta",
+    chatGreeting:
+      "Salaan! Waxaan ahay kaaliyaha Maktabadda Emerta. Waxaad i weydiin kartaa saacadaha furitaanka, tilmaanta goobta, shuruucda, dhacdooyinka, ama talooyinka buugaagta.",
+    chatInputPlaceholder: "Qor su'aal ku saabsan maktabadda...",
+    chatSendLabel: "Dir fariinta",
+    chatTypingLabel: "Kaaliyuhu wuu qorayaa...",
+    chatDisclaimer: "AI wuu khaldami karaa. Fadlan xaqiiji faahfaahinta muhiimka ah adigoo la xiriiraya shaqaalaha maktabadda.",
+    chatErrorGeneric: "Waan ka xumahay, hadda jawaab lama heli karo. Fadlan mar kale isku day ama isticmaal qaybta Nala Soo Xiriir ee hoose.",
+    chatErrorTooLong: "Fadlan ka dhig fariintaada wax ka yar 500 xaraf.",
+    chatErrorRateLimit: "Fariimo badan ayaa la diray hadda. Fadlan sug daqiiqad oo mar kale isku day.",
+    chatChipHours: "Waa maxay saacadaha furitaanka?",
+    chatChipFind: "Sideen ku helaa maktabadda?",
+    chatChipRequest: "Sideen u codsan karaa buug?",
+    chatChipRules: "Waa maxay shuruucda maktabadda?"
   }
 };
 

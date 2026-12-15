@@ -73,3 +73,34 @@ src/
 7. **Analytics (`index.html`, `src/utils/analytics.js`)**: Set `enabled: true` and update `domain` in `window.EMERTA_ANALYTICS_CONFIG` to enable cookie-free Plausible analytics (Do Not Track is respected automatically).
 8. **Intro Replay**: Press `Esc` or click anywhere on `#intro-overlay` to dismiss it; append `?intro=1` to the URL to replay the intro on subsequent visits in the same session.
 9. **Translations (`src/i18n/translations.js`)**: All Amharic (`am`), Afaan Oromoo (`om`), and Somali (`so`) strings are drafts and should be reviewed by native speakers before launch.
+
+---
+
+## AI Library Assistant (`POST /api/chat`)
+
+The site includes a multilingual AI assistant (`src/components/Chatbot.jsx`) powered by Gemini Flash via `server/chatHandler.js` and grounded in `src/data/libraryKnowledge.js`.
+
+### Running Locally
+
+1. Add your Gemini API key to `.env` in the project root (without a `VITE_` prefix so it stays server-side):
+
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+2. Make sure `.env` is listed in `.gitignore` and never commit it.
+3. Start the Vite development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   `vite.config.js` loads `.env` on the server and mounts `/api/chat` via `server/chatHandler.js`, so plain `npm run dev` serves both the React app and `POST /api/chat`.
+
+### Deploying on Vercel
+
+1. Push the repository (without `.env`) to GitHub/GitLab/Bitbucket and import the project into Vercel (Framework Preset: **Vite**).
+2. In Vercel **Project Settings → Environment Variables**, add:
+   - `GEMINI_API_KEY` = your Gemini API key (for Production, Preview, and Development as needed).
+   - `VITE_WEB3FORMS_KEY` = your Web3Forms key (if using the Book Request and Contact forms).
+3. Deploy. Vercel automatically serves `api/chat.js` as a serverless function at `/api/chat`, sharing `server/chatHandler.js`.
