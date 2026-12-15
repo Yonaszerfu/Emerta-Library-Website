@@ -3,7 +3,6 @@ import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { useNow } from "../hooks/useNow.js";
 import { formatDualDates, getNairobiNow } from "../utils/ethiopianDate.js";
 import { getFormattedHoursVars } from "../utils/openingHours.js";
-import LanguageDropdown from "./LanguageDropdown.jsx";
 import "./Footer.css";
 
 const QUICK_LINKS = [
@@ -52,7 +51,6 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <LanguageDropdown openUp className="footer-lang" />
           </nav>
         </div>
 

@@ -57,12 +57,6 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: var(--shadow-lg);
 }
-.lang-dropdown--up .lang-dropdown__menu {
-  top: auto;
-  bottom: calc(100% + 0.4rem);
-  right: auto;
-  left: 0;
-}
 .lang-dropdown__menu[hidden] {
   display: none;
 }

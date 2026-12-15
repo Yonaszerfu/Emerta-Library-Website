@@ -3,7 +3,7 @@ import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { useClickOutside } from "../hooks/useClickOutside.js";
 import "./LanguageDropdown.css";
 
-export default function LanguageDropdown({ openUp = false, className = "", onOpen }) {
+export default function LanguageDropdown({ onOpen }) {
   const { language, setLanguage, t, supportedLangs, langLabels } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
@@ -94,7 +94,7 @@ export default function LanguageDropdown({ openUp = false, className = "", onOpe
   return (
     <div
       ref={wrapRef}
-      className={`lang-dropdown${openUp ? " lang-dropdown--up" : ""}${className ? ` ${className}` : ""}`}
+      className="lang-dropdown"
       data-lang-dropdown
     >
       <button
