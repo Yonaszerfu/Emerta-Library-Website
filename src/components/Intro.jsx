@@ -48,7 +48,7 @@ export function shouldShowIntroOnBoot() {
  * so the Hero & Navbar entrance animations start the moment the curtain lifts.
  */
 export default function Intro({ active, onLiftStart, onFinish }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [exiting, setExiting] = useState(false);
   const closedRef = useRef(false);
   const holdTimerRef = useRef(null);
@@ -175,10 +175,14 @@ export default function Intro({ active, onLiftStart, onFinish }) {
             </span>
           ))}
         </p>
-        <p className="intro-title-am" lang="am">
-          እመርታ ቤተ መጽሐፍት
+        <p className="intro-subtitle" lang={language === "am" ? "am" : undefined}>
+          {t("heroSubtitle")}
         </p>
-        <p className="intro-tagline">{t("heroTagline")}</p>
+        <p className="intro-tagline" aria-label={t("heroTagline")}>
+          {t("heroTaglineBefore")}
+          <span className="intro-tagline__accent">{t("heroTaglineWord1")}</span>
+          {t("heroTaglineAfter")}
+        </p>
       </div>
     </div>
   );
