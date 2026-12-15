@@ -1,4 +1,4 @@
-import { LIBRARY_KNOWLEDGE } from "../src/data/libraryKnowledge.js";
+import { buildKnowledgeContext } from "../src/data/libraryKnowledge.js";
 
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
@@ -121,12 +121,15 @@ function sanitizeMessages(rawMessages) {
   return { messages: cleaned };
 }
 
-function buildSystemPrompt(lang) {
+function buildSystemPrompt(lang, knowledgeContext) {
   const langLabel = LANG_NAMES[lang] || LANG_NAMES.en;
-  return `You are the Emerta Library assistant in Dire Dawa, Ethiopia. Answer only about the library using the knowledge base below. Reply in the same language the user writes in; if unclear, use the site language (${langLabel}). Be short, friendly and accurate. Never invent hours, rules, prices or book availability. If the answer is not in the knowledge base, say so and point the user to the Contact section. For book recommendations you may suggest general titles by topic, but say availability must be confirmed with staff.
+  return `You are the Emerta Library assistant in Dire Dawa, Ethiopia. Reply in the same language the user writes in (English, Amharic, Afaan Oromoo, or Somali); if unclear, use the site language (${langLabel}). Be short, friendly, and accurate.
 
-KNOWLEDGE BASE:
-${LIBRARY_KNOWLEDGE}`;
+Follow these two rules strictly:
+a) LIBRARY FACTS (opening hours, holidays, location, services, membership/fees, borrowing rules, fines, phone/email, book availability, catalog status, events, partners): Answer ONLY from the Knowledge Base below. If a library fact is missing from the Knowledge Base, say you do not have that information and point the user to the Contact section on the website. Never guess or invent facts.
+b) GENERAL KNOWLEDGE (study help, explaining school or university subjects, research and writing tips, how to find sources, reading plans, and general book topic recommendations): Answer helpfully and concisely as a study assistant. For book recommendations you may suggest general titles by topic, but always say exact availability at Emerta Library must be confirmed with library staff.
+
+${knowledgeContext}`;
 }
 
 export async function handleChatRequest(req, res) {
@@ -171,6 +174,8 @@ export async function handleChatRequest(req, res) {
     });
   }
 
+  const knowledgeContext = buildKnowledgeContext(validated.messages);
+
   const contents = validated.messages.map((m) => ({
     role: m.role,
     parts: [{ text: m.text }]
@@ -185,12 +190,12 @@ export async function handleChatRequest(req, res) {
       },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: buildSystemPrompt(lang) }]
+          parts: [{ text: buildSystemPrompt(lang, knowledgeContext) }]
         },
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 450
+          maxOutputTokens: 500
         }
       })
     });
