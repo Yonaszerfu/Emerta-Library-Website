@@ -127,8 +127,22 @@ export default function Hero({ pre = false, animReady = false }) {
           </span>
         </h1>
 
-        <p className="hero__tagline hero-stagger" style={{ "--i": 4 }}>
-          {t("heroTagline")}
+        <p
+          className="hero__tagline hero-stagger"
+          style={{ "--i": 4 }}
+          aria-label={t("heroTagline")}
+        >
+          {t("heroTaglineBefore") && <span aria-hidden="true">{t("heroTaglineBefore")}</span>}
+          <span className="hero__rotator" aria-hidden="true">
+            <span className="hero__rotator-list" aria-hidden="true">
+              <span className="hero__rotator-word">{t("heroTaglineWord1")}</span>
+              <span className="hero__rotator-word">{t("heroTaglineWord2")}</span>
+              <span className="hero__rotator-word">{t("heroTaglineWord3")}</span>
+              <span className="hero__rotator-word">{t("heroTaglineWord4")}</span>
+              <span className="hero__rotator-word">{t("heroTaglineWord1")}</span>
+            </span>
+          </span>
+          {t("heroTaglineAfter") && <span aria-hidden="true">{t("heroTaglineAfter")}</span>}
         </p>
 
         <div className="hero__actions hero-stagger" style={{ "--i": 5 }}>
