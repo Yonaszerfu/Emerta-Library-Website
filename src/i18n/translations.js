@@ -335,13 +335,13 @@ export const TRANSLATIONS = {
     chatCloseLabel: "Close chat",
     chatClearLabel: "Clear chat",
     chatTitle: "Emerta Library Assistant",
-    chatSubtitle: "Ask about hours, location, rules & books",
+    chatSubtitle: "Ask me anything",
     chatGreeting:
-      "Hello! I'm the Emerta Library assistant. Ask me about opening hours, directions, rules, events, or book suggestions.",
-    chatInputPlaceholder: "Ask a question about the library...",
+      "Hello! I'm the Emerta Library assistant. Ask me anything: study help, homework, general questions, or library hours, directions and rules.",
+    chatInputPlaceholder: "Ask me anything...",
     chatSendLabel: "Send message",
     chatTypingLabel: "Assistant is typing...",
-    chatDisclaimer: "AI can make mistakes. Please confirm important details with library staff.",
+    chatDisclaimer: "AI can make mistakes. Please verify important information, and confirm library details with staff.",
     chatErrorGeneric: "Sorry, I could not get a reply right now. Please try again or use the Contact section below.",
     chatErrorTooLong: "Please keep your message under 500 characters.",
     chatErrorRateLimit: "Too many messages right now. Please wait a moment and try again.",
@@ -350,8 +350,13 @@ export const TRANSLATIONS = {
     chatErrorNetwork: "Network error — could not reach the assistant. Please check your connection and try again.",
     chatChipHours: "What are your opening hours?",
     chatChipFind: "How do I find the library?",
-    chatChipRequest: "How can I request a book?",
-    chatChipRules: "What are the library rules?"
+    chatChipHomework: "Help me with my homework",
+    chatChipExplain: "Explain something simply",
+    chatChipRecommend: "Recommend books to read",
+    chatChipStudyPlan: "Give me a study plan",
+    chatStarterHomework: "Help me with my homework on: ",
+    chatStarterExplain: "Explain this simply: ",
+    chatStarterStudyPlan: "Give me a study plan for: "
   },
 
   am: {
@@ -653,13 +658,13 @@ export const TRANSLATIONS = {
     chatCloseLabel: "ውይይቱን ዝጋ",
     chatClearLabel: "ውይይቱን አጽዳ",
     chatTitle: "የእመርታ ቤተ መጽሐፍት ረዳት",
-    chatSubtitle: "ስለ ሰዓታት፣ አድራሻ፣ ደንቦች እና መጻሕፍት ይጠይቁ",
+    chatSubtitle: "ማንኛውንም ነገር ይጠይቁኝ",
     chatGreeting:
-      "ሰላም! የእመርታ ቤተ መጽሐፍት ረዳት ነኝ። ስለ የሥራ ሰዓታት፣ አድራሻ፣ ደንቦች፣ ዝግጅቶች ወይም የመጻሕፍት ጥቆማ ይጠይቁኝ።",
-    chatInputPlaceholder: "ስለ ቤተ መጽሐፍቱ ጥያቄዎን ይጻፉ...",
+      "ሰላም! የእመርታ ቤተ መጽሐፍት ረዳት ነኝ። ማንኛውንም ነገር ይጠይቁኝ፦ የጥናት እገዛ፣ የቤት ሥራ፣ አጠቃላይ ጥያቄዎች ወይም የቤተ መጽሐፍቱ ሰዓታት፣ አድራሻ እና ደንቦች።",
+    chatInputPlaceholder: "ማንኛውንም ነገር ይጠይቁ...",
     chatSendLabel: "መልዕክት ላክ",
     chatTypingLabel: "ረዳቱ እየጻፈ ነው...",
-    chatDisclaimer: "AI ስህተት ሊሠራ ይችላል። እባክዎ አስፈላጊ መረጃዎችን ከቤተ መጽሐፍቱ ሠራተኞች ጋር ያረጋግጡ።",
+    chatDisclaimer: "AI ስህተት ሊሠራ ይችላል። እባክዎ አስፈላጊ መረጃዎችን ያረጋግጡ፤ የቤተ መጽሐፍቱን ዝርዝሮችም ከሠራተኞች ጋር ያረጋግጡ።",
     chatErrorGeneric: "ይቅርታ፣ አሁን መልስ ማግኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ ወይም ከታች ያለውን የመገኛ ክፍል ይጠቀሙ።",
     chatErrorTooLong: "እባክዎ መልዕክትዎን ከ500 ፊደላት በታች ያድርጉ።",
     chatErrorRateLimit: "በጣም ብዙ መልዕክቶች ተልከዋል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
@@ -668,8 +673,13 @@ export const TRANSLATIONS = {
     chatErrorNetwork: "የኔትወርክ ችግር — ከረዳቱ ጋር መገናኘት አልተቻለም። እባክዎ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
     chatChipHours: "የሥራ ሰዓታት ስንት ናቸው?",
     chatChipFind: "ቤተ መጽሐፍቱ የት ይገኛል?",
-    chatChipRequest: "መጽሐፍ እንዴት መጠየቅ እችላለሁ?",
-    chatChipRules: "የቤተ መጽሐፍቱ ደንቦች ምንድን ናቸው?"
+    chatChipHomework: "በቤት ሥራዬ እርዳኝ",
+    chatChipExplain: "አንድን ነገር በቀላሉ አስረዳኝ",
+    chatChipRecommend: "የሚነበቡ መጻሕፍትን ጠቁመኝ",
+    chatChipStudyPlan: "የጥናት ዕቅድ አውጣልኝ",
+    chatStarterHomework: "በዚህ የቤት ሥራ እርዳኝ፦ ",
+    chatStarterExplain: "ይህን በቀላሉ አስረዳኝ፦ ",
+    chatStarterStudyPlan: "ለዚህ የጥናት ዕቅድ አውጣልኝ፦ "
   },
 
   om: {
@@ -972,13 +982,13 @@ export const TRANSLATIONS = {
     chatCloseLabel: "Haasaa cufi",
     chatClearLabel: "Haasaa haqi",
     chatTitle: "Gargaaraa Mana Kitaabaa Emerta",
-    chatSubtitle: "Waa'ee sa'aatii, teessoo, seerotaa fi kitaabotaa gaafadhaa",
+    chatSubtitle: "Waan barbaaddan na gaafadhaa",
     chatGreeting:
-      "Akkam! Ani gargaaraa Mana Kitaabaa Emertati. Waa'ee sa'aatii hojii, kallattii, seerota, sagantaalee ykn yaada kitaabaa na gaafadhaa.",
-    chatInputPlaceholder: "Waa'ee mana kitaabaa gaaffii keessan barreessaa...",
+      "Akkam! Ani gargaaraa Mana Kitaabaa Emertati. Waan barbaaddan na gaafadhaa: gargaarsa qo'annoo, hojii manaa, gaaffii waliigalaa ykn sa'aatii, teessoo fi seerota mana kitaabaa.",
+    chatInputPlaceholder: "Waan barbaaddan gaafadhaa...",
     chatSendLabel: "Ergaa ergi",
     chatTypingLabel: "Gargaaraan barreessaa jira...",
-    chatDisclaimer: "AI dogoggora uumuu danda'a. Mee odeeffannoo barbaachisaa hojjettoota mana kitaabaa waliin mirkaneessaa.",
+    chatDisclaimer: "AI dogoggora uumuu danda'a. Mee odeeffannoo barbaachisaa mirkaneessaa, akkasumas tarreeffama mana kitaabaa hojjettoota waliin mirkaneessaa.",
     chatErrorGeneric: "Dhiifama, amma deebii argachuun hin danda'amne. Mee irra deebi'ii yaali ykn kutaa Nu Quunnamaa gadii fayyadami.",
     chatErrorTooLong: "Mee ergaa keessan qubee 500 gadi taasisaa.",
     chatErrorRateLimit: "Yeroo ammaa ergaan baay'ateera. Mee yeroo muraasa eegaa irra deebi'ii yaali.",
@@ -987,8 +997,13 @@ export const TRANSLATIONS = {
     chatErrorNetwork: "Rakkoo neetwoorkii — gargaaraa quunnamuun hin danda'amne. Mee interneetii keessan mirkaneessaa irra deebi'ii yaalaa.",
     chatChipHours: "Sa'aatiin hojii maal fa'i?",
     chatChipFind: "Mana kitaabaa akkamitti argadha?",
-    chatChipRequest: "Kitaaba akkamitti gaafachuu danda'a?",
-    chatChipRules: "Seeronni mana kitaabaa maal fa'i?"
+    chatChipHomework: "Hojii manaa koo na gargaari",
+    chatChipExplain: "Waan tokko salphaatti naaf ibsi",
+    chatChipRecommend: "Kitaabota dubbifaman naaf yaadi",
+    chatChipStudyPlan: "Karoora qo'annoo naaf qopheessi",
+    chatStarterHomework: "Hojii manaa kana irratti na gargaari: ",
+    chatStarterExplain: "Kana salphaatti naaf ibsi: ",
+    chatStarterStudyPlan: "Karoora qo'annoo kanaaf naaf qopheessi: "
   },
 
   so: {
@@ -1293,13 +1308,13 @@ export const TRANSLATIONS = {
     chatCloseLabel: "Xir wada-sheekeysiga",
     chatClearLabel: "Nadiifi wada-sheekeysiga",
     chatTitle: "Kaaliyaha Maktabadda Emerta",
-    chatSubtitle: "Weydii saacadaha, goobta, shuruucda & buugaagta",
+    chatSubtitle: "Wax kasta i weydii",
     chatGreeting:
-      "Salaan! Waxaan ahay kaaliyaha Maktabadda Emerta. Waxaad i weydiin kartaa saacadaha furitaanka, tilmaanta goobta, shuruucda, dhacdooyinka, ama talooyinka buugaagta.",
-    chatInputPlaceholder: "Qor su'aal ku saabsan maktabadda...",
+      "Salaan! Waxaan ahay kaaliyaha Maktabadda Emerta. Wax kasta i weydii: caawinta waxbarashada, shaqo-guri, su'aalo guud, ama saacadaha, tilmaanta iyo shuruucda maktabadda.",
+    chatInputPlaceholder: "Wax kasta weydii...",
     chatSendLabel: "Dir fariinta",
     chatTypingLabel: "Kaaliyuhu wuu qorayaa...",
-    chatDisclaimer: "AI wuu khaldami karaa. Fadlan xaqiiji faahfaahinta muhiimka ah adigoo la xiriiraya shaqaalaha maktabadda.",
+    chatDisclaimer: "AI wuu khaldami karaa. Fadlan hubi xogta muhiimka ah, faahfaahinta maktabaddana kala xaqiiji shaqaalaha.",
     chatErrorGeneric: "Waan ka xumahay, hadda jawaab lama heli karo. Fadlan mar kale isku day ama isticmaal qaybta Nala Soo Xiriir ee hoose.",
     chatErrorTooLong: "Fadlan ka dhig fariintaada wax ka yar 500 xaraf.",
     chatErrorRateLimit: "Fariimo badan ayaa la diray hadda. Fadlan sug daqiiqad oo mar kale isku day.",
@@ -1308,8 +1323,13 @@ export const TRANSLATIONS = {
     chatErrorNetwork: "Cilad shabakad — lama gaari karo kaaliyaha. Fadlan hubi khadkaaga oo mar kale isku day.",
     chatChipHours: "Waa maxay saacadaha furitaanka?",
     chatChipFind: "Sideen ku helaa maktabadda?",
-    chatChipRequest: "Sideen u codsan karaa buug?",
-    chatChipRules: "Waa maxay shuruucda maktabadda?"
+    chatChipHomework: "Iga caawi shaqo-gurigayga",
+    chatChipExplain: "Wax si fudud ii sharax",
+    chatChipRecommend: "Ii soo jeedi buugaag la akhriyo",
+    chatChipStudyPlan: "Ii samee qorshe waxbarasho",
+    chatStarterHomework: "Iga caawi shaqo-gurigayga ku saabsan: ",
+    chatStarterExplain: "Si fudud ii sharax: ",
+    chatStarterStudyPlan: "Ii samee qorshe waxbarasho oo ku saabsan: "
   }
 };
 

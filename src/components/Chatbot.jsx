@@ -6,11 +6,13 @@ import "./Chatbot.css";
 const MAX_INPUT_CHARS = 500;
 const MAX_STORED_MESSAGES = 20;
 
-const CHIP_KEYS = [
-  "chatChipHours",
-  "chatChipFind",
-  "chatChipRequest",
-  "chatChipRules"
+const CHIPS = [
+  { labelKey: "chatChipHours", mode: "send" },
+  { labelKey: "chatChipFind", mode: "send" },
+  { labelKey: "chatChipHomework", mode: "prefill", starterKey: "chatStarterHomework" },
+  { labelKey: "chatChipExplain", mode: "prefill", starterKey: "chatStarterExplain" },
+  { labelKey: "chatChipRecommend", mode: "send" },
+  { labelKey: "chatChipStudyPlan", mode: "prefill", starterKey: "chatStarterStudyPlan" }
 ];
 
 function renderInlineBold(text, keyPrefix) {
@@ -257,15 +259,28 @@ export default function Chatbot() {
 
             {messages.length === 0 && (
               <div className="chatbot-chips" aria-label={t("chatSubtitle")}>
-                {CHIP_KEYS.map((key) => (
+                {CHIPS.map((chip) => (
                   <button
-                    key={key}
+                    key={chip.labelKey}
                     type="button"
                     className="chatbot-chip"
                     disabled={isLoading}
-                    onClick={() => sendMessage(t(key))}
+                    onClick={() => {
+                      if (chip.mode === "prefill") {
+                        setInput(t(chip.starterKey));
+                        requestAnimationFrame(() => {
+                          const el = inputRef.current;
+                          if (!el) return;
+                          el.focus();
+                          const len = el.value.length;
+                          el.setSelectionRange?.(len, len);
+                        });
+                      } else {
+                        sendMessage(t(chip.labelKey));
+                      }
+                    }}
                   >
-                    {t(key)}
+                    {t(chip.labelKey)}
                   </button>
                 ))}
               </div>
