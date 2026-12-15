@@ -32,34 +32,6 @@ const GALLERY_ITEMS = [
     caption: "Evening Illuminated View",
     placeholder: "images/gallery-4.jpg — Evening Illuminated View",
     aria: "View photo 4: Evening illuminated exterior"
-  },
-  {
-    src: "images/gallery-5.jpg",
-    alt: "Second floor quiet study wing",
-    caption: "Second Floor Study Wing",
-    placeholder: "images/gallery-5.jpg — Second Floor Wing",
-    aria: "View photo 5: Second floor study wing"
-  },
-  {
-    src: "images/gallery-6.jpg",
-    alt: "Modern two-story interior staircase",
-    caption: "Two-Story Staircase",
-    placeholder: "images/gallery-6.jpg — Interior Staircase",
-    aria: "View photo 6: Two-story staircase"
-  },
-  {
-    src: "images/gallery-7.jpg",
-    alt: "Students studying quietly inside Emerta Library",
-    caption: "Quiet Study Space",
-    placeholder: "images/gallery-7.jpg — Quiet Study Space",
-    aria: "View photo 7: Quiet study space"
-  },
-  {
-    src: "images/gallery-8.jpg",
-    alt: "Ground floor reading hall and bookshelves",
-    caption: "Ground Floor Reading Hall",
-    placeholder: "images/gallery-8.jpg — Ground Floor Reading Hall",
-    aria: "View photo 8: Ground floor reading hall"
   }
 ];
 
