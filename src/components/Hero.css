@@ -64,6 +64,7 @@
 }
 
 .date-chip {
+  --float-y: -10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -77,6 +78,23 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 0.84rem;
   font-weight: 500;
+  will-change: transform;
+  animation: dateChipFloat 3s ease-in-out infinite;
+}
+
+@media (max-width: 479px) {
+  .date-chip {
+    --float-y: -6px;
+  }
+}
+
+@keyframes dateChipFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(var(--float-y, -10px));
+  }
 }
 
 .date-chip svg {
@@ -253,6 +271,12 @@
 }
 
 /* Pre-entrance hidden state applied via React ONLY when intro plays */
+.hero.pre .date-chip {
+  animation: none;
+}
+.hero.hero-anim-ready:not(.pre) .date-chip {
+  animation-delay: calc(var(--hero-text-start, 0.15s) + var(--hero-text-dur, 1s));
+}
 .hero.pre .hero-stagger {
   opacity: 0;
   transform: translateY(46px);
@@ -280,6 +304,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .date-chip {
+    animation: none !important;
+    will-change: auto;
+  }
+
   .hero.hero-anim-ready .hero-stagger,
   .hero.hero-anim-ready .hero__image,
   .hero.hero-anim-ready .hero__glow,
