@@ -31,17 +31,40 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef(null);
   const moreRef = useRef(null);
+  const progressBarRef = useRef(null);
 
   useClickOutside(moreRef, () => setMoreOpen(false), moreOpen);
   useClickOutside(headerRef, () => setMobileOpen(false), mobileOpen);
 
   useEffect(() => {
-    function handleScroll() {
-      setIsScrolled(window.scrollY > 16);
-    }
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    let rafId = null;
+
+    const updateHeaderOnScroll = () => {
+      rafId = null;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+      setIsScrolled(scrollTop > 80);
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateHeaderOnScroll);
+    };
+
+    updateHeaderOnScroll();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -57,7 +80,8 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
 
   const headerClasses = [
     "site-header",
-    isScrolled ? "is-scrolled" : "",
+    isScrolled ? "header--scrolled" : "",
+    mobileOpen ? "is-menu-open" : "",
     animReady ? "hero-anim-ready" : "",
     pre ? "pre" : ""
   ]
@@ -165,6 +189,10 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
           </button>
         </div>
       </nav>
+
+      <div className="header-progress" aria-hidden="true">
+        <div className="header-progress__bar" ref={progressBarRef} />
+      </div>
     </header>
   );
 }
