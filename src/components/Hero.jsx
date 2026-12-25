@@ -122,7 +122,11 @@ export default function Hero({ pre = false, animReady = false }) {
           <span className="hero-stagger" style={{ "--i": 2 }}>
             {t("heroTitle")}
           </span>
-          <span className="hero__subtitle" lang={language === "am" ? "am" : undefined}>
+          <span
+            className="hero__subtitle hero-stagger"
+            style={{ "--i": 3 }}
+            lang={language === "am" ? "am" : undefined}
+          >
             {t("heroSubtitle")}
           </span>
         </h1>

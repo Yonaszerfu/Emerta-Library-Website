@@ -5,9 +5,14 @@
    Timing values are driven by INTRO_SETTINGS in Intro.jsx via CSS variables.
    ========================================================================== */
 
-/* Lock page scrolling only while the intro is active */
-html.intro-active,
+/* Lock page scrolling only while the intro is active without hiding the scrollbar gutter */
+html.intro-active {
+  height: 100%;
+  overflow-y: scroll;
+}
+
 html.intro-active body {
+  height: 100%;
   overflow: hidden;
 }
 

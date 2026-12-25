@@ -59,7 +59,8 @@
   <!-- Synchronously apply dark background & lock scrolling before React mounts if intro will play -->
   <style>
     html { background-color: #000000; }
-    html.intro-active, html.intro-active body { overflow: hidden; }
+    html.intro-active { height: 100%; overflow-y: scroll; }
+    html.intro-active body { height: 100%; overflow: hidden; }
   </style>
   <script>
     (function () {
