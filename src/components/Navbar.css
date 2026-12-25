@@ -263,12 +263,12 @@ html[lang="am"] .mobile-drawer {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0.55rem 0;
+  padding: 0.45rem 0;
   border-bottom: 1px solid #2a2620;
   font-family: "Playfair Display", "Noto Sans Ethiopic", Georgia, serif;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--text-primary);
   overflow-wrap: break-word;
   transition: color 0.2s ease, border-color 0.2s ease;
