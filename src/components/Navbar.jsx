@@ -232,23 +232,46 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
         aria-label="Mobile Navigation"
         aria-hidden={!mobileOpen}
       >
-        <ul className="mobile-drawer__list">
-          {PRIMARY_LINKS.map((item) => {
-            const id = item.href.slice(1);
-            return (
-              <li className="mobile-drawer__item" key={item.href}>
-                <a
-                  className={`mobile-drawer__link${activeSection === id ? " is-active" : ""}`}
-                  href={item.href}
-                  tabIndex={mobileOpen ? undefined : -1}
-                  onClick={closeMenus}
-                >
-                  {t(item.key)}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="mobile-drawer__content">
+          <ul className="mobile-drawer__list">
+            {PRIMARY_LINKS.map((item) => {
+              const id = item.href.slice(1);
+              return (
+                <li className="mobile-drawer__item" key={item.href}>
+                  <a
+                    className={`mobile-drawer__link${activeSection === id ? " is-active" : ""}`}
+                    href={item.href}
+                    tabIndex={mobileOpen ? undefined : -1}
+                    onClick={closeMenus}
+                  >
+                    {t(item.key)}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mobile-drawer__more">
+            <p className="mobile-drawer__more-label">{t("navMore")}</p>
+            <ul className="mobile-drawer__more-list">
+              {MORE_LINKS.map((item) => {
+                const id = item.href.slice(1);
+                return (
+                  <li key={item.href}>
+                    <a
+                      className={`mobile-drawer__more-link${activeSection === id ? " is-active" : ""}`}
+                      href={item.href}
+                      tabIndex={mobileOpen ? undefined : -1}
+                      onClick={closeMenus}
+                    >
+                      {t(item.key)}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
 
         <p className="mobile-drawer__note">Dire Dawa, Ethiopia · Yemedemer Tewled Library</p>
       </aside>

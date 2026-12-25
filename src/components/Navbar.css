@@ -226,6 +226,9 @@
     transform calc(0.5s * var(--speed)) cubic-bezier(0.7, 0, 0.2, 1) 0s,
     visibility 0s linear calc(0.5s * var(--speed));
 }
+html[lang="am"] .mobile-drawer {
+  font-family: var(--font-ethiopic);
+}
 .mobile-drawer.is-open {
   transform: none;
   visibility: visible;
@@ -233,6 +236,12 @@
   transition:
     transform calc(0.5s * var(--speed)) cubic-bezier(0.7, 0, 0.2, 1) 0s,
     visibility 0s linear 0s;
+}
+
+.mobile-drawer__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .mobile-drawer__list {
@@ -266,6 +275,7 @@
   min-height: 44px;
   padding: 0.65rem 0;
   border-bottom: 1px solid #2a2620;
+  font-family: inherit;
   font-size: 30px;
   font-weight: 700;
   line-height: 1.25;
@@ -283,8 +293,62 @@
   outline-offset: 4px;
 }
 
+.mobile-drawer__more {
+  opacity: 0;
+  transform: translateX(30px);
+  transition:
+    opacity calc(0.4s * var(--speed)) ease 0s,
+    transform calc(0.4s * var(--speed)) ease 0s;
+}
+.mobile-drawer.is-open .mobile-drawer__more {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.5s * var(--speed));
+}
+
+.mobile-drawer__more-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.mobile-drawer__more-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-drawer__more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(42, 38, 32, 0.7);
+  transition: color 0.2s ease;
+}
+.mobile-drawer__more-link:hover,
+.mobile-drawer__more-link:focus-visible,
+.mobile-drawer__more-link.is-active {
+  color: var(--accent);
+}
+.mobile-drawer__more-link:focus-visible {
+  outline: 2px solid #d4a84b;
+  outline-offset: 3px;
+}
+
 .mobile-drawer__note {
   margin: 0;
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -386,6 +450,8 @@ body.is-nav-open .chatbot-fab {
   .mobile-drawer,
   .mobile-drawer__item,
   .mobile-drawer__link,
+  .mobile-drawer__more,
+  .mobile-drawer__more-link,
   .mobile-drawer__note {
     transition: none !important;
     transition-delay: 0s !important;
