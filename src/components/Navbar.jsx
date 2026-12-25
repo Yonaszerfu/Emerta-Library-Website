@@ -29,12 +29,11 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const headerRef = useRef(null);
+  const toggleBtnRef = useRef(null);
   const moreRef = useRef(null);
   const progressBarRef = useRef(null);
 
   useClickOutside(moreRef, () => setMoreOpen(false), moreOpen);
-  useClickOutside(headerRef, () => setMobileOpen(false), mobileOpen);
 
   useEffect(() => {
     let rafId = null;
@@ -70,13 +69,39 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
   useEffect(() => {
     function handleEsc(e) {
       if (e.key === "Escape") {
-        setMobileOpen(false);
+        if (mobileOpen) {
+          setMobileOpen(false);
+          requestAnimationFrame(() => toggleBtnRef.current?.focus());
+        }
         setMoreOpen(false);
       }
     }
     document.addEventListener("keydown", handleEsc);
     return () => document.removeEventListener("keydown", handleEsc);
-  }, []);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("is-nav-open");
+
+    const mq = window.matchMedia ? window.matchMedia("(min-width: 1080px)") : null;
+    const handleDesktopResize = (e) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    mq?.addEventListener?.("change", handleDesktopResize);
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.classList.remove("is-nav-open");
+      mq?.removeEventListener?.("change", handleDesktopResize);
+    };
+  }, [mobileOpen]);
 
   const headerClasses = [
     "site-header",
@@ -94,105 +119,139 @@ export default function Navbar({ pre = false, animReady = false, activeSection =
   };
 
   return (
-    <header ref={headerRef} className={headerClasses} id="top">
-      <nav className="navbar container" aria-label="Primary Navigation">
-        <a className="brand" href="#hero" aria-label="Emerta Library Home">
-          <span className="brand__mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4.2 3C6.8 3 9.5 3.9 11.2 5.6V19.2C9.5 17.5 6.8 16.9 4.2 16.9C3.4 16.9 2.8 16.3 2.8 15.5V4.4C2.8 3.6 3.4 3 4.2 3ZM19.8 3C20.6 3 21.2 3.6 21.2 4.4V15.5C21.2 16.3 20.6 16.9 19.8 16.9C17.2 16.9 14.5 17.5 12.8 19.2V5.6C14.5 3.9 17.2 3 19.8 3ZM0.6 6.5C0.6 6 1 5.6 1.5 5.6H1.8V15.7C1.8 17.1 2.8 18.1 4.2 18.1C6.6 18.1 8.7 18.8 10.4 20.4C7.4 19.7 4.4 19.7 1.7 20.5C1 20.7 0.6 20.2 0.6 19.5V6.5ZM23.4 6.5V19.5C23.4 20.2 23 20.7 22.3 20.5C19.6 19.7 16.6 19.7 13.6 20.4C15.3 18.8 17.4 18.1 19.8 18.1C21.2 18.1 22.2 17.1 22.2 15.7V5.6H22.5C23 5.6 23.4 6 23.4 6.5Z" />
-            </svg>
-          </span>
-          <span className="brand__text">
-            <span className="brand__title">Emerta Library</span>
-          </span>
-        </a>
-
-        <div className={`nav-menu${mobileOpen ? " is-open" : ""}`} id="primary-nav">
-          <ul className="nav-links">
-            {PRIMARY_LINKS.map((item) => {
-              const id = item.href.slice(1);
-              return (
-                <li key={item.href}>
-                  <a
-                    className={`nav-link${activeSection === id ? " is-active" : ""}`}
-                    href={item.href}
-                    onClick={closeMenus}
-                  >
-                    {t(item.key)}
-                  </a>
-                </li>
-              );
-            })}
-
-            <li className={`nav-more${moreOpen ? " is-open" : ""}`} ref={moreRef}>
-              <button
-                type="button"
-                className="nav-link nav-more__btn"
-                id="nav-more-btn"
-                aria-expanded={moreOpen}
-                aria-controls="nav-more-menu"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMoreOpen((v) => !v);
-                }}
-              >
-                <span>{t("navMore")}</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-              <ul className="nav-more__menu" id="nav-more-menu">
-                {MORE_LINKS.map((item) => {
-                  const id = item.href.slice(1);
-                  return (
-                    <li key={item.href}>
-                      <a
-                        className={`nav-link${activeSection === id ? " is-active" : ""}`}
-                        href={item.href}
-                        onClick={closeMenus}
-                      >
-                        {t(item.key)}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div className="nav-controls">
-          <LanguageDropdown
-            onOpen={() => {
-              setMoreOpen(false);
-              setMobileOpen(false);
-            }}
-          />
-
-          <button
-            type="button"
-            className="icon-btn nav-toggle"
-            id="nav-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded={mobileOpen}
-            aria-controls="primary-nav"
-            onClick={() => {
-              setMoreOpen(false);
-              setMobileOpen((v) => !v);
-            }}
-          >
-            <span className="hamburger" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+    <>
+      <header className={headerClasses} id="top">
+        <nav className="navbar container" aria-label="Primary Navigation">
+          <a className="brand" href="#hero" aria-label="Emerta Library Home" onClick={closeMenus}>
+            <span className="brand__mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4.2 3C6.8 3 9.5 3.9 11.2 5.6V19.2C9.5 17.5 6.8 16.9 4.2 16.9C3.4 16.9 2.8 16.3 2.8 15.5V4.4C2.8 3.6 3.4 3 4.2 3ZM19.8 3C20.6 3 21.2 3.6 21.2 4.4V15.5C21.2 16.3 20.6 16.9 19.8 16.9C17.2 16.9 14.5 17.5 12.8 19.2V5.6C14.5 3.9 17.2 3 19.8 3ZM0.6 6.5C0.6 6 1 5.6 1.5 5.6H1.8V15.7C1.8 17.1 2.8 18.1 4.2 18.1C6.6 18.1 8.7 18.8 10.4 20.4C7.4 19.7 4.4 19.7 1.7 20.5C1 20.7 0.6 20.2 0.6 19.5V6.5ZM23.4 6.5V19.5C23.4 20.2 23 20.7 22.3 20.5C19.6 19.7 16.6 19.7 13.6 20.4C15.3 18.8 17.4 18.1 19.8 18.1C21.2 18.1 22.2 17.1 22.2 15.7V5.6H22.5C23 5.6 23.4 6 23.4 6.5Z" />
+              </svg>
             </span>
-          </button>
-        </div>
-      </nav>
+            <span className="brand__text">
+              <span className="brand__title">Emerta Library</span>
+            </span>
+          </a>
 
-      <div className="header-progress" aria-hidden="true">
-        <div className="header-progress__bar" ref={progressBarRef} />
-      </div>
-    </header>
+          <div className="nav-menu" id="primary-nav">
+            <ul className="nav-links">
+              {PRIMARY_LINKS.map((item) => {
+                const id = item.href.slice(1);
+                return (
+                  <li key={item.href}>
+                    <a
+                      className={`nav-link${activeSection === id ? " is-active" : ""}`}
+                      href={item.href}
+                      onClick={closeMenus}
+                    >
+                      {t(item.key)}
+                    </a>
+                  </li>
+                );
+              })}
+
+              <li className={`nav-more${moreOpen ? " is-open" : ""}`} ref={moreRef}>
+                <button
+                  type="button"
+                  className="nav-link nav-more__btn"
+                  id="nav-more-btn"
+                  aria-expanded={moreOpen}
+                  aria-controls="nav-more-menu"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMoreOpen((v) => !v);
+                  }}
+                >
+                  <span>{t("navMore")}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <ul className="nav-more__menu" id="nav-more-menu">
+                  {MORE_LINKS.map((item) => {
+                    const id = item.href.slice(1);
+                    return (
+                      <li key={item.href}>
+                        <a
+                          className={`nav-link${activeSection === id ? " is-active" : ""}`}
+                          href={item.href}
+                          onClick={closeMenus}
+                        >
+                          {t(item.key)}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div className="nav-controls">
+            <LanguageDropdown
+              onOpen={() => {
+                setMoreOpen(false);
+                setMobileOpen(false);
+              }}
+            />
+
+            <button
+              ref={toggleBtnRef}
+              type="button"
+              className="nav-burger"
+              id="nav-toggle"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-drawer"
+              onClick={() => {
+                setMoreOpen(false);
+                setMobileOpen((v) => !v);
+              }}
+            >
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+            </button>
+          </div>
+        </nav>
+
+        <div className="header-progress" aria-hidden="true">
+          <div className="header-progress__bar" ref={progressBarRef} />
+        </div>
+      </header>
+
+      <div
+        className={`mobile-backdrop${mobileOpen ? " is-open" : ""}`}
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+      />
+
+      <aside
+        id="mobile-drawer"
+        className={`mobile-drawer${mobileOpen ? " is-open" : ""}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!mobileOpen}
+      >
+        <ul className="mobile-drawer__list">
+          {PRIMARY_LINKS.map((item) => {
+            const id = item.href.slice(1);
+            return (
+              <li className="mobile-drawer__item" key={item.href}>
+                <a
+                  className={`mobile-drawer__link${activeSection === id ? " is-active" : ""}`}
+                  href={item.href}
+                  tabIndex={mobileOpen ? undefined : -1}
+                  onClick={closeMenus}
+                >
+                  {t(item.key)}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="mobile-drawer__note">Dire Dawa, Ethiopia · Yemedemer Tewled Library</p>
+      </aside>
+    </>
   );
 }

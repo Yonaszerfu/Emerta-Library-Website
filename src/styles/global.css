@@ -46,6 +46,7 @@
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --header-h: 4.5rem;
+  --speed: 1.8;
   --transition: 0.25s ease;
   --hover-transition: 0.25s ease;
 }
